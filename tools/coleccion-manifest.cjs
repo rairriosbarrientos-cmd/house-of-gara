@@ -35,7 +35,7 @@ let sharp; try { sharp = require('sharp'); } catch { sharp = null; }
     if (falta.length) faltan.push([p.slug, falta]);
     out.push({
       slug: p.slug, nombre: p.name, tipo: tipoDe(p), categoria: p.category, subtitulo: p.subtitle,
-      precio: p.priceLabel || 'Precio por confirmar', disp: p.availability, config: !!p.configurable,
+      precio: p.priceLabel || (p.availability === 'hecho_a_pedido' ? 'Hecho a pedido' : 'Pieza entregada'), disp: p.availability, config: !!p.configurable,
       acento: p.accent, tono: p.swatch, codigo: cod || null, origen, resumen: primera(p.story || ''), fotos,
     });
   }
