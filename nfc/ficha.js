@@ -124,7 +124,7 @@
     var ruta = e('ol', 'gf-ruta');
     ruta.innerHTML = '<li class="aqui"><div><b>Explora</b><small>' + F.length + ' vistas</small></div></li>' +
       (p.config ? '<li><a href="/personaliza/?modelo=' + p.slug + '"><b>Personaliza</b><small>Pieles, hilo y canto</small></a></li>' : '<li class="off"><div><b>Personaliza</b><small>No aplica a esta pieza</small></div></li>') +
-      '<li><a ' + (wa ? 'href="' + wa.href + '" target="_blank" rel="noopener"' : 'href="/autentica/"') + '><b>Consulta</b><small>Disponibilidad y precio</small></a></li>' +
+      '<li><a ' + (wa ? 'href="' + wa.href + '" target="_blank" rel="noopener"' : 'href="/autentica/"') + '><b>Consulta</b><small>Encarga una como esta</small></a></li>' +
       '<li><a href="/autentica/"><b>Verifica</b><small>GARA Registry</small></a></li>';
     var datos = e('div', 'gf-datos', '<div><i>Lugar</i><span>' + esc(p.origen || 'Taller GARA · Acapulco') + '</span></div><div><i>Mano</i><span>' + (p.disp === 'hecho_a_pedido' ? 'Hecho a pedido' : 'Cortada y cosida a mano') + '</span></div><div><i>Historia</i><span><a href="#historia" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Léela abajo</a></span></div>');
     var ancla = precio || h1; ancla.parentNode.insertBefore(ruta, ancla.nextSibling); ruta.parentNode.insertBefore(datos, ruta.nextSibling);
@@ -132,7 +132,7 @@
 
     // barra fija en móvil
     var cta = det.querySelector('div.mt-8.flex');
-    var barra = e('div', 'gf-barra', '<a ' + (wa ? 'href="' + wa.href + '" target="_blank" rel="noopener"' : 'href="/autentica/"') + '>Consultar disponibilidad</a><a href="/autentica/">Verificar</a>');
+    var barra = e('div', 'gf-barra', '<a ' + (wa ? 'href="' + wa.href + '" target="_blank" rel="noopener"' : 'href="/autentica/"') + '>Encargar una como esta</a><a href="/autentica/">Verificar</a>');
     document.body.appendChild(barra);
     if ('IntersectionObserver' in window && cta) {
       var visto = false; new IntersectionObserver(function (es) { visto = es[0].isIntersecting; barra.classList.toggle('ver', !visto && scrollY > 300); }).observe(cta);

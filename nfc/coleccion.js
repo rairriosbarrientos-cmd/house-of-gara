@@ -5,10 +5,10 @@
   window.__garaCol = true;
   var WA = 'https://wa.me/5217444001162?text=';
   var TIPOS = [['cartera', 'Carteras'], ['tarjetero', 'Tarjeteros'], ['bolsa', 'Bolsas'], ['neceser', 'Neceseres'], ['estuche', 'Estuches']];
-  var ESTADOS = [['unica', 'Pieza única', function (p) { return p.disp === 'pieza_unica'; }],
+  var ESTADOS = [['unica', 'Entregadas', function (p) { return p.disp === 'pieza_unica'; }],
     ['pedido', 'Hecho a pedido', function (p) { return p.disp === 'hecho_a_pedido'; }],
     ['config', 'Personalizable', function (p) { return p.config; }]];
-  var ETQ = { pieza_unica: 'Pieza única', hecho_a_pedido: 'Hecho a pedido' };
+  var ETQ = { pieza_unica: 'Pieza entregada', hecho_a_pedido: 'Hecho a pedido' };
   var DESTACADAS = ['atlante', 'veta', 'campana'];
   function e(t, c, h) { var n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -58,7 +58,7 @@
     var ruta = e('section', 'gc-ruta', '<h2>De la inspiración a tu mano.</h2><ol class="gc-pasos">' +
       '<li><a href="#" data-sube="1"><b>Explora</b><span>Cada pieza real, con su historia y sus fotos.</span></a></li>' +
       '<li><a href="/personaliza/"><b>Personaliza</b><span>Las piezas marcadas “Personalizable” admiten tus pieles, hilo y canto.</span></a></li>' +
-      '<li><a href="' + WA + encodeURIComponent('Hola GARA, quiero consultar disponibilidad de una pieza.') + '" target="_blank" rel="noopener"><b>Consulta</b><span>Disponibilidad, precio y tiempos, directo con el taller.</span></a></li>' +
+      '<li><a href="' + WA + encodeURIComponent('Hola GARA, quiero encargar una pieza como las de la colección. ¿Me cuentan cómo trabajan y los tiempos?') + '" target="_blank" rel="noopener"><b>Encarga</b><span>Cada pieza se hace a pedido: cuéntanos cuál te gustó y la hacemos tuya.</span></a></li>' +
       '<li><a href="/autentica/"><b>Verifica</b><span>Cada pieza se registra en GARA Registry con su certificado.</span></a></li></ol>');
     raiz.appendChild(ruta);
     ruta.querySelector('[data-sube]').addEventListener('click', function (ev) { ev.preventDefault(); barra.scrollIntoView({ behavior: 'smooth' }); });
