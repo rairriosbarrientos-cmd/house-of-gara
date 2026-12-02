@@ -8,6 +8,7 @@ const S = (...p) => path.join(sitio, ...p);
 const linea = fs.readFileSync(S('index.txt'), 'utf8').split('\n').find((l) => l.includes('{"products":['));
 const P = JSON.parse(linea.slice(linea.indexOf(':') + 1))[3].products;
 const roles = JSON.parse(fs.readFileSync(path.join(__dirname, 'fotos-roles.json'), 'utf8')).roles;
+const EXTRA = fs.existsSync(path.join(__dirname, 'fotos-extra.json')) ? JSON.parse(fs.readFileSync(path.join(__dirname, 'fotos-extra.json'), 'utf8')) : {};
 const ORDEN = ['portada', 'interior', 'reverso', 'detalle', 'en-mano', 'alterna'];
 const tipoDe = (p) => /neceser/i.test(p.subtitle + ' ' + p.name) ? 'neceser' : /estuche/i.test(p.subtitle + ' ' + p.name) ? 'estuche' : p.category;
 const primera = (t) => (t.match(/^.{40,170}?[.!?](?=\s|$)/) || [t.slice(0, 150)])[0];
@@ -15,7 +16,8 @@ let sharp; try { sharp = require('sharp'); } catch { sharp = null; }
 (async () => {
   const out = [], faltan = [], sinRol = [];
   for (const p of P) {
-    const srcs = [...new Set([...(p.gallery || []), p.image].filter(Boolean))].filter((x) => !/recorte/.test(x));
+    const extras = (EXTRA[p.slug] || []).map((n) => `/productos/${n}.webp`);   // fotos nuevas (tools/fotos-extra.json)
+    const srcs = [...new Set([...(p.gallery || []), p.image, ...extras].filter(Boolean))].filter((x) => !/recorte/.test(x));
     const fotos = [];
     for (const src of srcs) {
       const k = path.basename(src).replace(/\.webp$/, '');
