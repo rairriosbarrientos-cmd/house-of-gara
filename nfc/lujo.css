@@ -1,0 +1,107 @@
+/* ==========================================================================
+   GARA · capa de lujo — contención. Se carga DESPUÉS de estilo.css y editorial.css.
+   Principios: una sola nota de dorado (champán), aire, fotografía grande, líneas finas en vez de marcos,
+   botones rectos en mayúsculas espaciadas, serif ligera y con interlineado generoso.
+   Para quitarla: borrar el <link> a /nfc/lujo.css o este archivo.
+   ========================================================================== */
+:root{
+  --color-brass:#bfa46a;--color-brass-bright:#dcc796;--color-brass-deep:#8a7240;
+  --color-parchment:#efe6d6;--color-parchment-dim:#a89d87;--color-hairline:#d8c08d26;
+  --g-acento:#cdb27a;--g-radio:2px;--g-barro:#8f846d;--g-arena:#b9ad96;--g-cal:#f1e8d8;
+  --g-foil:linear-gradient(105deg,#a98b52 0%,#e9d9ae 24%,#bfa266 50%,#efe1b9 74%,#a98b52 100%);
+  --g-oro:linear-gradient(100deg,#bfa266 0%,#efe1b9 30%,#c9ae72 55%,#f2e6c2 80%,#bfa266 100%);
+}
+body{letter-spacing:.005em}
+::selection{background:#bfa46a;color:#120d08}
+
+/* ---- encabezado: una sola línea fina, navegación en versalitas ---- */
+header{background:rgba(10,7,5,.78)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(216,192,141,.14)!important}
+header nav a,header a[href^="/"]{letter-spacing:.14em;text-transform:uppercase;font-size:10.5px!important;font-weight:500}
+header a.bg-brass,header a[class*="bg-brass"]{padding:9px 16px!important}
+
+/* ---- botones: rectos, tipografía espaciada ---- */
+a.bg-brass,button.bg-brass,a.gi-1{border-radius:2px!important;text-transform:uppercase;letter-spacing:.16em;font-size:11px!important;font-weight:600!important;padding:17px 28px!important;
+  background-image:var(--g-foil);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 34px -14px rgba(0,0,0,.75)!important;text-shadow:none}
+a.rounded-full.border,a.gi-2,.gf-barra a:last-child{border-radius:2px!important;text-transform:uppercase;letter-spacing:.16em;font-size:11px!important;font-weight:500;padding:16px 26px!important;background:transparent!important;border:1px solid rgba(216,192,141,.35)!important;color:var(--g-cal)}
+a.rounded-full.border:hover,a.gi-2:hover{border-color:#dcc796!important;color:#fff!important}
+.gf-barra a{border-radius:2px!important;letter-spacing:.14em;text-transform:uppercase;font-size:11px!important}
+.gc-chips button{border-radius:2px;text-transform:uppercase;letter-spacing:.12em;font-size:10.5px;padding:10px 14px}
+.gc-chips button[aria-pressed=true]{background:#dcc796;border-color:#dcc796}
+.gv button{border-radius:2px}
+
+/* ---- inicio: portada ---- */
+.hero-shell h1{line-height:1.02!important;letter-spacing:-.025em!important;font-weight:400}
+.hero-shell h1 .hero-word{padding-bottom:.04em}
+.hero-shell p{line-height:1.85}
+.hero-shell .font-data{letter-spacing:.3em}
+/* la caja negra tipo app desaparece: la fotografía manda */
+.hero-shell [class*="rounded-[3rem]"]{display:none!important}
+.hero-shell [class*="rounded-[1.8rem]"]{border-radius:2px!important;border:0!important;box-shadow:0 50px 120px -30px rgba(0,0,0,.9)}
+.hero-shell [class*="rounded-[1.8rem]"] button,.hero-shell [class*="rounded-[1.8rem]"] [role=tab]{border-radius:2px!important}
+.hero-shell .grid>div:last-child{opacity:1}
+.hero-orbit,.hero-ember{display:none!important}
+img.hero-flower{opacity:.07!important}
+
+/* ---- secciones: aire ---- */
+section{border-color:rgba(216,192,141,.12)!important}
+section.gi,.gh-tipos{padding-top:clamp(84px,13vw,170px)!important;padding-bottom:clamp(40px,7vw,90px)!important}
+section h2,.gh-tipos h2,.gi h2{font-weight:400!important;letter-spacing:-.025em!important;line-height:1.05!important}
+section h2.text-4xl,section h2.sm\:text-6xl{font-size:clamp(2.4rem,7.5vw,4.6rem)!important}
+.gi-k,.gh-tipos p.k,section .font-data.text-xs{letter-spacing:.32em!important;font-size:10px!important;color:var(--g-acento)!important}
+.gi-k:before,.gh-tipos p.k:before{content:"";display:inline-block;width:34px;height:1px;background:currentColor;vertical-align:middle;margin-right:14px;opacity:.7}
+.gi-p,section p.text-sm,section p.text-base{line-height:1.9!important;color:#b8ad96}
+
+/* experiencia: tarjetas sin marco de puntadas, solo línea fina */
+.gi-c,article.group.relative.rounded-\[2rem\]{border-radius:2px!important;border:1px solid rgba(216,192,141,.16)!important;background:linear-gradient(180deg,rgba(255,244,220,.025),transparent)!important;padding:34px 28px!important}
+.gi-c::after,article.group.relative.rounded-\[2rem\]::after,figure.relative.aspect-square.rounded-xl::after,a.group.block.overflow-hidden.rounded-lg::after{display:none!important}
+.gi-c svg{opacity:.7;margin-bottom:6px}
+.gi-c h3{font-weight:400!important;font-size:1.45rem!important;letter-spacing:-.01em}
+.gi-c p{line-height:1.85!important;color:#a89d87}
+article.group.relative{border-radius:2px!important}
+article.group.relative img{filter:saturate(.92) contrast(1.02)}
+
+/* explorar por tipo: fotografías rectas, rótulo discreto */
+.gh-fila{gap:10px!important;margin-top:44px!important}
+.gh-fila a{border-radius:2px!important}
+.gh-fila span{font-weight:400!important;font-size:1.5rem!important;letter-spacing:-.01em}
+.gh-fila small{letter-spacing:.24em!important}
+.gh-fila a:after{background:linear-gradient(transparent 45%,rgba(8,5,3,.82))!important}
+
+/* ---- colección y fichas ---- */
+html.gara-col main>h1,html.gara-ficha main h1.font-display{font-weight:400!important;letter-spacing:-.03em!important}
+.gc-lema{color:#e7d8b4!important}
+.gc-collage a,.gc-foto,.gf-vista,.gh-fila a{border-radius:2px!important}
+.gc-grid{gap:34px 14px!important}
+@media(min-width:760px){.gc-grid{gap:64px 26px!important}}
+.gc-meta{padding-top:16px!important}
+.gc-meta h3{font-weight:400!important;font-size:1.4rem!important;letter-spacing:-.015em!important}
+.gc-meta p{letter-spacing:.04em;font-size:12px!important;color:#b3a78f!important}
+.gc-meta i{letter-spacing:.24em!important}
+.gc-foto:after{height:1px!important;background:#dcc796!important}
+.gc-barra{border-bottom:1px solid rgba(216,192,141,.14)!important}
+.gc-ruta{margin-top:120px!important}
+.gc-ruta h2,.gc-pasos b{font-weight:400!important}
+.gf-rol,.gf-ampliar{border-radius:2px!important}
+.gf-ampliar{border-radius:50%!important}
+.gf-tiras img{border-radius:2px!important}
+.gf-historia{font-weight:400;border-left:1px solid var(--g-acento)!important}
+.gf-datos,.gf-ruta li{border-color:rgba(216,192,141,.2)!important}
+.font-data.text-brass-bright{letter-spacing:.3em}
+main p.text-parchment-dim{line-height:1.85}
+dl.text-sm{font-size:13px}
+
+/* ---- pie: una costura fina, nada más ---- */
+.site-footer::before{opacity:.45!important;height:10px!important;background-size:8px 10px!important}
+.site-footer{padding-top:clamp(50px,8vw,100px)}
+
+/* ---- movimiento más lento y contenido ---- */
+a,button{transition-duration:.4s}
+@media(prefers-reduced-motion:reduce){a,button{transition:none}}
+
+/* ---- móvil: la navegación cabe en una línea ---- */
+@media(max-width:560px){
+  header nav a,header a[href^="/"]{letter-spacing:.07em!important;font-size:9.5px!important}
+  header nav{gap:14px!important;overflow-x:auto;scrollbar-width:none}
+  header nav::-webkit-scrollbar{display:none}
+}
+.hero-shell [class*="rounded-[1.8rem]"]{background:transparent!important}
