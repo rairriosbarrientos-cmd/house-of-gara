@@ -25,7 +25,7 @@ h1{font:500 ${x.t.length>28?84:112}px/1.02 CG;letter-spacing:-.02em;margin-top:1
 <img class="f" src="data:image/jpeg;base64,${buf.toString('base64')}"><div class="v"></div><div class="l"><img src="${flor}">GARA</div>
 <div class="b"><div class="e">${x.ey}</div><h1>${x.t}</h1><div class="u">GARALEATHERGOODS.MX</div></div>`;
   await p.setContent(html);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
-  await p.screenshot({path:`${SITIO}/marketing/'+(process.argv[3]||'2026-12')+'/${x.id}.jpg`,type:'jpeg',quality:88});
+  await p.screenshot({path:`${SITIO}/marketing/${process.argv[3]||'2026-12'}/${x.id}.jpg`,type:'jpeg',quality:88});
  }
  await b.close();console.log('imágenes:',posts.length);
 })();
