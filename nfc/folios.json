@@ -72,6 +72,10 @@
    "nombre": "More",
    "verify": "/verify/ga-nc-26-000147/"
   },
+  "GA-NC-26-000153": {
+   "nombre": "Canto",
+   "verify": null
+  },
   "GA-TB-26-000129": {
    "nombre": "Tote Áurea GARA",
    "verify": "/verify/ga-tb-26-000129/"
