@@ -1,0 +1,100 @@
+{
+ "folios": {
+  "GA-BT-26-000135": {
+   "nombre": "Zafira",
+   "verify": "/verify/ga-bt-26-000135/"
+  },
+  "GA-CB-26-000131": {
+   "nombre": "Cartera Asterión GARA",
+   "verify": "/verify/ga-cb-26-000131/"
+  },
+  "GA-CB-26-000143": {
+   "nombre": "Goku",
+   "verify": "/verify/ga-cb-26-000143/"
+  },
+  "GA-CB-26-000144": {
+   "nombre": "Vegeta",
+   "verify": "/verify/ga-cb-26-000144/"
+  },
+  "GA-CB-26-000146": {
+   "nombre": "Espinazo",
+   "verify": "/verify/ga-cb-26-000146/"
+  },
+  "GA-CB-26-000148": {
+   "nombre": "Nazas",
+   "verify": "/verify/ga-cb-26-000148/"
+  },
+  "GA-CB-26-000149": {
+   "nombre": "Legado",
+   "verify": "/verify/ga-cb-26-000149/"
+  },
+  "GA-CB-26-000150": {
+   "nombre": "Atlante",
+   "verify": "/verify/ga-cb-26-000150/"
+  },
+  "GA-EL-26-000136": {
+   "nombre": "Oráculo",
+   "verify": "/verify/ga-el-26-000136/"
+  },
+  "GA-EL-26-000139": {
+   "nombre": "Vigía",
+   "verify": "/verify/ga-el-26-000139/"
+  },
+  "GA-EL-26-000140": {
+   "nombre": "Baluarte",
+   "verify": "/verify/ga-el-26-000140/"
+  },
+  "GA-EL-26-000141": {
+   "nombre": "Azimut",
+   "verify": "/verify/ga-el-26-000141/"
+  },
+  "GA-EL-26-000145": {
+   "nombre": "Broly",
+   "verify": "/verify/ga-el-26-000145/"
+  },
+  "GA-EL-26-000151": {
+   "nombre": "Campana",
+   "verify": "/verify/ga-el-26-000151/"
+  },
+  "GA-NC-26-000133": {
+   "nombre": "Siroco",
+   "verify": "/verify/ga-nc-26-000133/"
+  },
+  "GA-NC-26-000134": {
+   "nombre": "Alisio",
+   "verify": "/verify/ga-nc-26-000134/"
+  },
+  "GA-NC-26-000137": {
+   "nombre": "Ignis",
+   "verify": "/verify/ga-nc-26-000137/"
+  },
+  "GA-NC-26-000147": {
+   "nombre": "More",
+   "verify": "/verify/ga-nc-26-000147/"
+  },
+  "GA-TB-26-000129": {
+   "nombre": "Tote Áurea GARA",
+   "verify": "/verify/ga-tb-26-000129/"
+  },
+  "GA-TJ-26-000132": {
+   "nombre": "Tarjetero Altata GARA",
+   "verify": "/verify/ga-tj-26-000132/"
+  },
+  "GA-TJ-26-000138": {
+   "nombre": "Axioma",
+   "verify": "/verify/ga-tj-26-000138/"
+  },
+  "GA-TJ-26-000142": {
+   "nombre": "Majin Boo",
+   "verify": "/verify/ga-tj-26-000142/"
+  },
+  "GA-TJ-26-000152": {
+   "nombre": "Veta",
+   "verify": "/verify/ga-tj-26-000152/"
+  },
+  "GA-TP-26-000128": {
+   "nombre": "Tarjetero Animal Print",
+   "verify": "/verify/ga-tp-26-000128/"
+  }
+ }
+}

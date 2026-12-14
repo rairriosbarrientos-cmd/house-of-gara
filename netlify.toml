@@ -1,0 +1,7 @@
+# Sitio estático (sin paso de build). Las funciones solo atienden /api/puntada/* (La Última Puntada).
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

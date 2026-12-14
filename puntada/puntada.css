@@ -1,0 +1,47 @@
+@font-face{font-family:"GCormorant";src:url(/puntada/fuentes/cormorant.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"GCormorant";font-style:italic;src:url(/puntada/fuentes/cormorant-italic.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"GInter";src:url(/puntada/fuentes/inter.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--marfil:#f6efe2;--marfil2:#fbf7ef;--choco:#3a2418;--choco2:#5a3a28;--oro:#b38f55;--oro2:#d9c49a;--tinta:#2b1a11;--suave:#7a6250}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--marfil);color:var(--tinta)}
+body{font-family:"GCormorant",Georgia,serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+.envoltura{max-width:560px;margin:0 auto;padding:28px 20px 64px}
+.marca{display:flex;flex-direction:column;align-items:center;gap:8px;margin:8px 0 34px;text-decoration:none;color:var(--choco)}
+.marca img{width:38px;height:auto;opacity:.92}
+.marca span{font-weight:500;letter-spacing:.46em;margin-right:-.46em;font-size:20px}
+.dato{font-family:"GInter",system-ui,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--suave)}
+h1{font-weight:500;font-size:clamp(34px,10vw,46px);letter-spacing:.32em;margin:0 -.32em 0 0;text-align:center;color:var(--choco);line-height:1.1}
+.para{font-style:italic;text-align:center;font-size:22px;margin:12px 0 6px;color:var(--choco2)}
+.folio{text-align:center;margin-bottom:4px}
+.hilo{width:56px;height:1px;background:var(--oro);margin:26px auto}
+.lema{font-style:italic;text-align:center;font-size:21px;color:var(--choco2);margin:0 0 26px}
+.tarjeta{background:var(--marfil2);border:1px solid var(--oro2);padding:26px 22px;box-shadow:0 1px 0 #fff inset,0 18px 40px -30px #3a241880}
+label{display:block;margin:0 0 6px}
+input{width:100%;font:500 20px/1.2 "GInter",system-ui,sans-serif;letter-spacing:.08em;padding:14px 14px;border:1px solid #cdb68a;background:#fffdf8;color:var(--tinta);border-radius:0;outline:none;-webkit-appearance:none}
+input:focus{border-color:var(--choco)}
+input.codigo{text-transform:uppercase;letter-spacing:.22em;text-align:center;font-size:21px}
+input.correo{font-size:17px;letter-spacing:.02em}
+.campo{margin-bottom:18px}
+button,.boton{display:block;width:100%;font:500 12px "GInter",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:16px;border:0;background:var(--choco);color:var(--marfil);cursor:pointer;text-align:center;text-decoration:none}
+button[disabled]{opacity:.55;cursor:wait}
+.secundario{background:transparent;color:var(--choco);border:1px solid var(--choco)}
+.enlace{background:none;border:0;padding:0;width:auto;display:inline;color:var(--choco2);text-decoration:underline;text-underline-offset:3px;font:italic 17px "GCormorant",Georgia,serif;letter-spacing:0;text-transform:none;cursor:pointer}
+.aviso{margin:16px 0 0;font-size:16px;text-align:center}
+.aviso.error{color:#8a2b1c}
+.nota{white-space:pre-wrap;font-size:19px;line-height:1.65}
+.firma{margin-top:22px;font-style:italic;font-size:22px;color:var(--choco)}
+.firma small{display:block;font:400 11px "GInter",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);font-style:normal;margin-top:4px}
+section{margin-top:34px}
+section h2{font-weight:500;font-size:13px;font-family:"GInter",system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--suave);text-align:center;margin:0 0 18px}
+.historia h3{font-weight:600;font-size:21px;margin:0 0 6px;color:var(--choco)}
+.historia p{margin:0 0 20px;white-space:pre-wrap}
+.fotos{display:grid;gap:12px}
+.fotos figure{margin:0}
+.fotos img{width:100%;height:auto;display:block;border:1px solid var(--oro2);background:#eee3cf}
+.fotos figcaption{font-style:italic;font-size:15px;color:var(--suave);margin-top:6px;text-align:center}
+.pie{margin-top:40px;text-align:center;font-size:15px;color:var(--suave)}
+.pie a{color:var(--choco2)}
+.oculto{display:none!important}
+.lista a{display:block;padding:18px 4px;border-bottom:1px solid var(--oro2);color:var(--choco);text-decoration:none;font-size:22px}
+.lista a small{display:block;font:400 11px "GInter",system-ui,sans-serif;letter-spacing:.14em;color:var(--suave);text-transform:uppercase}
+@media (min-width:700px){.fotos{grid-template-columns:1fr 1fr}.envoltura{padding-top:48px}}

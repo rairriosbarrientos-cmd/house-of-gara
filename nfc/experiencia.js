@@ -528,6 +528,8 @@
   }
 
   function iniciar() {
+    // La Última Puntada: botón "Abrir mi invitación" (solo aparece si la pieza tiene invitación emitida)
+    if (!document.getElementById('gp-js')) { var sp = document.createElement('script'); sp.id = 'gp-js'; sp.src = '/nfc/puntada.js?v=1'; sp.async = true; document.body.appendChild(sp); }
     escucharPrimerToque();
     registrarVisita(datos());
     mensaje().then(apertura, apertura);

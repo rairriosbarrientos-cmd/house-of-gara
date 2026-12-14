@@ -1,0 +1,8 @@
+{
+  "name": "gara-sitio",
+  "private": true,
+  "description": "Sitio GARA (estático) + funciones de La Última Puntada",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

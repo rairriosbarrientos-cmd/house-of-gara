@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6efe2">
+<title>La Última Puntada — GARA</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/puntada/puntada.css?v=1">
+</head>
+<body>
+<main class="envoltura">
+  <a class="marca" href="/" aria-label="GARA"><img src="/brand/gara-flower-official.png" alt=""><span>GARA</span></a>
+
+  <!-- 1. Invitación: escribir el código de papel -->
+  <div id="v-invitacion" class="oculto">
+    <h1 id="inv-pieza"></h1>
+    <p class="folio dato" id="inv-folio"></p>
+    <div class="hilo"></div>
+    <p class="lema">La última puntada la abres tú.</p>
+    <form id="f-canjear" class="tarjeta" autocomplete="off" novalidate>
+      <div class="campo">
+        <label class="dato" for="codigo">Código bajo la solapa</label>
+        <input class="codigo" id="codigo" name="codigo" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="XXXX-XXXX-XXXX" required>
+      </div>
+      <div class="campo">
+        <label class="dato" for="correo">Tu correo</label>
+        <input class="correo" id="correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="nombre@correo.com" required>
+      </div>
+      <button type="submit">Abrir mi invitación</button>
+      <p class="aviso" id="a-canjear" role="status"></p>
+    </form>
+    <p class="aviso"><button class="enlace" type="button" data-ir="v-enlace">¿Ya la abriste antes? Recibe un enlace para entrar</button></p>
+  </div>
+
+  <!-- 2. Correo enviado -->
+  <div id="v-enviado" class="oculto">
+    <div class="hilo"></div>
+    <p class="lema" id="enviado-texto">Te enviamos un correo. Ábrelo para confirmar y entrar.</p>
+    <p class="aviso">Puede tardar un par de minutos. Revisa también tu carpeta de no deseados.</p>
+  </div>
+
+  <!-- 3. Volver a entrar por correo -->
+  <div id="v-enlace" class="oculto">
+    <div class="hilo"></div>
+    <p class="lema">Vuelve a tu pieza</p>
+    <form id="f-enlace" class="tarjeta" novalidate>
+      <div class="campo">
+        <label class="dato" for="correo2">El correo con el que la abriste</label>
+        <input class="correo" id="correo2" type="email" inputmode="email" autocomplete="email" placeholder="nombre@correo.com" required>
+      </div>
+      <button type="submit">Enviarme un enlace</button>
+      <p class="aviso" id="a-enlace" role="status"></p>
+    </form>
+  </div>
+
+  <!-- 4. Mis piezas -->
+  <div id="v-mias" class="oculto">
+    <p class="lema">Tus piezas</p>
+    <div class="lista" id="mias-lista"></div>
+  </div>
+
+  <!-- 5. Archivo privado -->
+  <article id="v-archivo" class="oculto">
+    <h1 id="ar-pieza"></h1>
+    <p class="para" id="ar-para"></p>
+    <p class="folio dato" id="ar-folio"></p>
+    <div class="hilo"></div>
+    <div id="ar-nota-caja" class="tarjeta oculto">
+      <div class="nota" id="ar-nota"></div>
+      <div class="firma" id="ar-firma"></div>
+    </div>
+    <section id="ar-historia-caja" class="historia oculto"><h2>Cómo se hizo</h2><div id="ar-historia"></div></section>
+    <section id="ar-fotos-caja" class="oculto"><h2>Del taller</h2><div class="fotos" id="ar-fotos"></div></section>
+  </article>
+
+  <!-- 6. Cargando / mensajes -->
+  <div id="v-mensaje" class="oculto"><div class="hilo"></div><p class="lema" id="mensaje-texto"></p></div>
+
+  <p class="pie" id="pie"></p>
+</main>
+<script src="/puntada/puntada.js?v=1"></script>
+</body>
+</html>

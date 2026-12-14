@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Taller — La Última Puntada</title>
+<link rel="stylesheet" href="/puntada/puntada.css?v=1">
+<style>
+.envoltura{max-width:720px}
+.fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fila>*{flex:1 1 200px}
+select{width:100%;font:500 16px "GInter",system-ui,sans-serif;padding:13px;border:1px solid #cdb68a;background:#fffdf8;color:var(--tinta);border-radius:0}
+textarea{width:100%;min-height:150px;font:18px/1.5 "GCormorant",Georgia,serif;padding:12px;border:1px solid #cdb68a;background:#fffdf8;color:var(--tinta);border-radius:0}
+.chip{display:inline-block;font:500 10px "GInter",sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border:1px solid currentColor}
+.pendiente{color:#9a6b12}.activada{color:#2f6b3a}.revocada{color:#8a2b1c}.ninguna{color:#7a6250}
+.codigo-grande{font:600 clamp(19px,6.6vw,30px) "GInter",monospace;letter-spacing:.1em;white-space:nowrap;text-align:center;padding:18px;border:1px dashed var(--oro);background:#fffdf8;margin:12px 0;user-select:all}
+.caja{margin-top:22px}
+.mini{font-size:15px;color:var(--suave)}
+.hist{border:1px solid var(--oro2);padding:12px;margin-bottom:10px;background:#fffdf8}
+.hist input{font-size:16px;margin-bottom:8px;letter-spacing:0}
+.fotos-taller{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.fotos-taller figure{margin:0;border:1px solid var(--oro2);padding:6px;background:#fffdf8;font-size:14px}
+.fotos-taller img{width:100%;display:block}
+button.peq{padding:10px;font-size:11px}
+table{width:100%;border-collapse:collapse;font:14px "GInter",sans-serif}
+td{padding:8px 4px;border-bottom:1px solid var(--oro2)}
+</style>
+</head>
+<body>
+<main class="envoltura">
+  <div class="marca"><img src="/brand/gara-flower-official.png" alt=""><span>TALLER</span></div>
+
+  <form id="f-clave" class="tarjeta">
+    <label class="dato" for="clave">Clave del taller</label>
+    <div class="campo"><input id="clave" type="password" autocomplete="current-password" class="correo"></div>
+    <button>Entrar</button>
+    <p class="aviso error" id="a-clave"></p>
+  </form>
+
+  <div id="panel" class="oculto">
+    <div class="campo">
+      <label class="dato" for="pieza">Pieza</label>
+      <select id="pieza"></select>
+    </div>
+
+    <div class="tarjeta">
+      <div class="fila"><div><span class="dato">Invitación</span><br><span id="estado" class="chip ninguna">Sin invitación</span></div>
+        <div class="mini" id="estado-detalle"></div></div>
+      <div id="codigo-nuevo" class="oculto">
+        <p class="mini">Código para imprimir bajo la solapa. <b>Solo se muestra esta vez</b>: cópialo ahora.</p>
+        <div class="codigo-grande" id="codigo-texto"></div>
+        <button type="button" id="copiar" class="secundario">Copiar código</button>
+      </div>
+      <div class="caja">
+        <label class="dato" for="correo-asignado">Correo del destinatario (opcional)</label>
+        <div class="campo"><input id="correo-asignado" class="correo" type="email" placeholder="Si lo pones, solo ese correo podrá abrirla"></div>
+        <div class="fila">
+          <button type="button" id="emitir">Emitir código</button>
+          <button type="button" id="sustituir" class="secundario">Sustituir (se perdió)</button>
+          <button type="button" id="revocar" class="secundario">Revocar</button>
+        </div>
+        <p class="aviso" id="a-inv"></p>
+      </div>
+    </div>
+
+    <div class="tarjeta caja">
+      <p class="dato">Lo que verá el dueño</p>
+      <div class="fila">
+        <div class="campo"><label class="dato" for="c-pieza">Nombre de la pieza</label><input id="c-pieza" class="correo"></div>
+        <div class="campo"><label class="dato" for="c-para">Hecha para</label><input id="c-para" class="correo"></div>
+      </div>
+      <div class="campo"><label class="dato" for="c-nota">Nota</label><textarea id="c-nota"></textarea></div>
+      <div class="campo"><label class="dato" for="c-firma">Firma</label><input id="c-firma" class="correo" placeholder="Rair Rios"></div>
+      <p class="dato">Historia de fabricación</p>
+      <div id="c-historia"></div>
+      <button type="button" class="secundario peq" id="agregar-hist">+ Agregar un paso</button>
+      <div class="caja"><button type="button" id="guardar">Guardar</button><p class="aviso" id="a-guardar"></p></div>
+    </div>
+
+    <div class="tarjeta caja">
+      <p class="dato">Fotos del taller (privadas)</p>
+      <div class="fotos-taller" id="c-fotos"></div>
+      <div class="caja fila">
+        <input id="f-pie" class="correo" placeholder="Pie de foto (opcional)">
+        <input id="f-archivo" type="file" accept="image/*">
+      </div>
+      <p class="aviso" id="a-foto"></p>
+    </div>
+
+    <div class="caja"><p class="dato">Todas las piezas</p><table id="tabla"></table></div>
+  </div>
+</main>
+<script src="/taller/taller.js?v=1"></script>
+</body>
+</html>
