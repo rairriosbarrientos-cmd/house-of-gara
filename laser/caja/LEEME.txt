@@ -1,0 +1,8 @@
+GARA · Tapa interior de caja, para grabar con láser en cartón
+Archivos (listos para LaserGRBL, en milímetros, negro puro, texto convertido a curvas):
+  caja-A-paisaje.svg   Sierra con hilo y agujas, ramas de café, marco doble.
+  caja-B-patron.svg    Patrón de flores, monograma GA y puntadas alrededor de un panel central.
+Tamaño de prueba: 280 x 190 mm. Ajusta el tamaño real de tu tapa al importar en LaserGRBL (mantén la proporción)
+o pídele a Claude que los regenere con tu medida y otro nombre.
+Regenerar:  python caja.py "Nombre" ancho_mm alto_mm   (requiere fonttools)
+Antes de grabar la tapa buena: haz una prueba en un pedazo de cartón igual para ajustar potencia y velocidad.
