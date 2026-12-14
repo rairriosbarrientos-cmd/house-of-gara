@@ -45,3 +45,8 @@ section h2{font-weight:500;font-size:13px;font-family:"GInter",system-ui,sans-se
 .lista a{display:block;padding:18px 4px;border-bottom:1px solid var(--oro2);color:var(--choco);text-decoration:none;font-size:22px}
 .lista a small{display:block;font:400 11px "GInter",system-ui,sans-serif;letter-spacing:.14em;color:var(--suave);text-transform:uppercase}
 @media (min-width:700px){.fotos{grid-template-columns:1fr 1fr}.envoltura{padding-top:48px}}
+.mini-ayuda{font-size:15px;color:var(--suave);font-style:italic}
+.mini-ayuda a{color:var(--choco2)}
+.regalo{text-align:center;margin:0 0 26px;padding:0 6px}
+.regalo .nota{font-style:italic;font-size:21px;color:var(--choco2)}
+.regalo .dato{margin-bottom:10px}

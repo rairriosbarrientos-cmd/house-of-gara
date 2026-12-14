@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f6efe2">
 <title>La Última Puntada — GARA</title>
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="/puntada/puntada.css?v=1">
+<link rel="stylesheet" href="/puntada/puntada.css?v=2">
 </head>
 <body>
 <main class="envoltura">
@@ -16,8 +16,8 @@
 
   <!-- 1. Invitación: escribir el código de papel -->
   <div id="v-invitacion" class="oculto">
-    <h1 id="inv-pieza"></h1>
-    <p class="folio dato" id="inv-folio"></p>
+    <h1 class="t-pieza"></h1>
+    <p class="folio dato t-folio"></p>
     <div class="hilo"></div>
     <p class="lema">La última puntada la abres tú.</p>
     <form id="f-canjear" class="tarjeta" autocomplete="off" novalidate>
@@ -25,35 +25,23 @@
         <label class="dato" for="codigo">Código bajo la solapa</label>
         <input class="codigo" id="codigo" name="codigo" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="XXXX-XXXX-XXXX" required>
       </div>
-      <div class="campo">
-        <label class="dato" for="correo">Tu correo</label>
-        <input class="correo" id="correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="nombre@correo.com" required>
-      </div>
-      <button type="submit">Abrir mi invitación</button>
+      <button type="submit">Abrir con Face ID</button>
+      <p class="aviso mini-ayuda">Tu cara o tu huella serán la llave de esta pieza. No necesitas correo ni contraseña.</p>
       <p class="aviso" id="a-canjear" role="status"></p>
     </form>
-    <p class="aviso"><button class="enlace" type="button" data-ir="v-enlace">¿Ya la abriste antes? Recibe un enlace para entrar</button></p>
   </div>
 
-  <!-- 2. Correo enviado -->
-  <div id="v-enviado" class="oculto">
+  <!-- 2. Volver a entrar con Face ID -->
+  <div id="v-acceso" class="oculto">
+    <h1 class="t-pieza"></h1>
+    <p class="folio dato t-folio"></p>
     <div class="hilo"></div>
-    <p class="lema" id="enviado-texto">Te enviamos un correo. Ábrelo para confirmar y entrar.</p>
-    <p class="aviso">Puede tardar un par de minutos. Revisa también tu carpeta de no deseados.</p>
-  </div>
-
-  <!-- 3. Volver a entrar por correo -->
-  <div id="v-enlace" class="oculto">
-    <div class="hilo"></div>
-    <p class="lema">Vuelve a tu pieza</p>
-    <form id="f-enlace" class="tarjeta" novalidate>
-      <div class="campo">
-        <label class="dato" for="correo2">El correo con el que la abriste</label>
-        <input class="correo" id="correo2" type="email" inputmode="email" autocomplete="email" placeholder="nombre@correo.com" required>
-      </div>
-      <button type="submit">Enviarme un enlace</button>
-      <p class="aviso" id="a-enlace" role="status"></p>
-    </form>
+    <p class="lema">Esta pieza ya tiene dueño.</p>
+    <div class="tarjeta">
+      <button type="button" id="b-acceso">Entrar con Face ID</button>
+      <p class="aviso" id="a-acceso" role="status"></p>
+    </div>
+    <p class="aviso mini-ayuda" id="ayuda-celular">¿Cambiaste de celular y no te reconoce? <a href="https://wa.me/5217444001162?text=Hola%20GARA%2C%20cambi%C3%A9%20de%20celular%20y%20necesito%20entrar%20a%20mi%20pieza." rel="noopener">Escríbenos por WhatsApp</a> y te damos un código nuevo.</p>
   </div>
 
   <!-- 4. Mis piezas -->
@@ -68,6 +56,7 @@
     <p class="para" id="ar-para"></p>
     <p class="folio dato" id="ar-folio"></p>
     <div class="hilo"></div>
+    <div id="ar-regalo-caja" class="regalo oculto"><p class="dato" id="ar-regalo-de"></p><div class="nota" id="ar-regalo"></div></div>
     <div id="ar-nota-caja" class="tarjeta oculto">
       <div class="nota" id="ar-nota"></div>
       <div class="firma" id="ar-firma"></div>
@@ -81,6 +70,7 @@
 
   <p class="pie" id="pie"></p>
 </main>
-<script src="/puntada/puntada.js?v=1"></script>
+<script src="/puntada/webauthn.min.js?v=13.3.0"></script>
+<script src="/puntada/puntada.js?v=3"></script>
 </body>
 </html>

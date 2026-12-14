@@ -51,8 +51,7 @@
     var det = [];
     if (i) {
       det.push('Emitida ' + new Date(i.emitida).toLocaleDateString('es-MX'));
-      if (i.correoAsignado) det.push('Reservada para ' + i.correoAsignado);
-      if (i.activada) det.push('Abierta por ' + i.correo + ' el ' + new Date(i.activada).toLocaleDateString('es-MX'));
+      if (i.activada) det.push('Abierta el ' + new Date(i.activada).toLocaleDateString('es-MX') + ' con ' + i.dispositivos + ' Face ID');
       if (i.revocada) det.push('Revocada ' + new Date(i.revocada).toLocaleDateString('es-MX'));
     }
     $('estado-detalle').textContent = det.join(' · ');
@@ -64,7 +63,7 @@
   function emitir(accion) {
     if (accion === 'sustituir' && !confirm('El código anterior dejará de servir' + (/activada/.test($('estado').className) ? ' y el dueño actual perderá el acceso' : '') + '. ¿Sustituir?')) return;
     aviso('a-inv', '');
-    api(accion, { folio: folio(), correo: $('correo-asignado').value.trim() }).then(function (d) {
+    api(accion, { folio: folio() }).then(function (d) {
       if (!d.ok) return aviso('a-inv', d.error, true);
       $('codigo-texto').textContent = d.codigo;
       $('codigo-nuevo').classList.remove('oculto');
@@ -96,7 +95,7 @@
     api('contenido', { folio: folio() }).then(function (d) {
       if (!d.ok) return;
       var c = d.contenido;
-      $('c-pieza').value = c.pieza || ''; $('c-para').value = c.para || ''; $('c-nota').value = c.nota || ''; $('c-firma').value = c.firma || '';
+      $('c-pieza').value = c.pieza || ''; $('c-para').value = c.para || ''; $('c-regalo').value = (c.regalo && c.regalo.texto) || ''; $('c-regalo-de').value = (c.regalo && c.regalo.de) || ''; $('c-nota').value = c.nota || ''; $('c-firma').value = c.firma || '';
       $('c-historia').innerHTML = ''; (c.historia || []).forEach(filaHist);
       var fo = $('c-fotos'); fo.innerHTML = '';
       (c.fotos || []).forEach(function (f) {
@@ -111,7 +110,7 @@
   }
   $('guardar').onclick = function () {
     var historia = [].map.call(document.querySelectorAll('#c-historia .hist'), function (d) { return { titulo: d.querySelector('input').value, texto: d.querySelector('textarea').value }; });
-    api('guardar', { folio: folio(), pieza: $('c-pieza').value, para: $('c-para').value, nota: $('c-nota').value, firma: $('c-firma').value, historia: historia })
+    api('guardar', { folio: folio(), pieza: $('c-pieza').value, para: $('c-para').value, nota: $('c-nota').value, firma: $('c-firma').value, regalo: { texto: $('c-regalo').value, de: $('c-regalo-de').value }, historia: historia })
       .then(function (d) { aviso('a-guardar', d.ok ? 'Guardado.' : d.error, !d.ok); });
   };
   $('f-archivo').onchange = function (e) {

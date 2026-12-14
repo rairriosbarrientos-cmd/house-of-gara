@@ -1,9 +1,10 @@
 // GARA · La Última Puntada — página privada del dueño.
-// Todo el contenido privado llega del servidor solo con la sesión del dueño; esta página no guarda nada.
+// El acceso es con Face ID / huella (passkey). Todo el contenido privado llega del servidor solo con la sesión del dueño.
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var vistas = ['v-invitacion', 'v-enviado', 'v-enlace', 'v-mias', 'v-archivo', 'v-mensaje'];
+  var W = window.SimpleWebAuthnBrowser;
+  var vistas = ['v-invitacion', 'v-acceso', 'v-mias', 'v-archivo', 'v-mensaje'];
   function ver(id) { vistas.forEach(function (v) { $(v).classList.toggle('oculto', v !== id); }); window.scrollTo(0, 0); }
   function mensaje(t) { $('mensaje-texto').textContent = t; ver('v-mensaje'); }
   function api(ruta, datos) {
@@ -12,19 +13,27 @@
       return r.json().catch(function () { return {}; }).then(function (d) { d.status = r.status; return d; });
     }).catch(function () { return { ok: false, status: 0, error: 'Sin conexión. Intenta de nuevo.' }; });
   }
-  var qs = new URLSearchParams(location.search);
-  var folio = (qs.get('p') || '').toUpperCase();
-  var hash = new URLSearchParams(location.hash.slice(1));
-  // borrar el token de la barra de direcciones en cuanto lo leemos
-  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  var folio = (new URLSearchParams(location.search).get('p') || '').toUpperCase();
+  var soportado = !!(W && W.browserSupportsWebAuthn && W.browserSupportsWebAuthn());
+  function textoError(e) {
+    var n = e && e.name;
+    if (n === 'NotAllowedError' || n === 'AbortError') return 'Se canceló. Toca el botón para intentarlo otra vez.';
+    if (n === 'InvalidStateError') return 'Este celular ya está registrado para esta pieza. Usa "Entrar con Face ID".';
+    return 'Tu celular no pudo usar Face ID o huella. Intenta otra vez.';
+  }
 
-  function pie(sesion) {
+  function pie(sesion, verify) {
     var p = $('pie'); p.innerHTML = '';
+    if (verify) { var a = document.createElement('a'); a.href = verify; a.textContent = 'Ver el registro público de la pieza'; p.appendChild(a); p.appendChild(document.createElement('br')); }
     if (sesion) {
-      var b = document.createElement('button'); b.className = 'enlace'; b.type = 'button'; b.textContent = 'Cerrar sesión';
-      b.onclick = function () { api('salir', {}).then(function () { location.href = folio ? '/puntada/?p=' + encodeURIComponent(folio) : '/puntada/'; }); };
+      var b = document.createElement('button'); b.className = 'enlace'; b.type = 'button'; b.textContent = 'Cerrar sesión en este celular';
+      b.onclick = function () { api('salir', {}).then(function () { location.reload(); }); };
       p.appendChild(b);
     }
+  }
+  function titulos(nombre, f) {
+    document.querySelectorAll('.t-pieza').forEach(function (e) { e.textContent = nombre.toUpperCase(); });
+    document.querySelectorAll('.t-folio').forEach(function (e) { e.textContent = f; });
   }
 
   function archivo(f) {
@@ -36,8 +45,9 @@
       $('ar-para').textContent = d.para ? 'Hecha para ' + d.para : '';
       $('ar-para').classList.toggle('oculto', !d.para);
       $('ar-folio').textContent = d.folio;
-      var hayNota = !!(d.nota && d.nota.trim());
-      $('ar-nota-caja').classList.toggle('oculto', !hayNota);
+      $('ar-regalo-caja').classList.toggle('oculto', !d.regalo);
+      if (d.regalo) { $('ar-regalo').textContent = '“' + d.regalo.texto + '”'; $('ar-regalo-de').textContent = d.regalo.de ? 'Un mensaje de ' + d.regalo.de : 'Un mensaje para ti'; }
+      $('ar-nota-caja').classList.toggle('oculto', !(d.nota && d.nota.trim()));
       $('ar-nota').textContent = d.nota || '';
       var fi = $('ar-firma'); fi.textContent = '';
       if (d.firma) { fi.appendChild(document.createTextNode(d.firma)); var s = document.createElement('small'); s.textContent = 'GARA · Hecho a mano en México'; fi.appendChild(s); }
@@ -55,40 +65,39 @@
         fo.appendChild(fig);
       });
       $('ar-fotos-caja').classList.toggle('oculto', !(d.fotos || []).length);
-      ver('v-archivo');
-      pie(true);
-      if (d.verify) { var a = document.createElement('a'); a.href = d.verify; a.textContent = 'Ver el registro público de la pieza'; var p = $('pie'); p.insertBefore(document.createElement('br'), p.firstChild); p.insertBefore(a, p.firstChild); }
+      ver('v-archivo'); pie(true, d.verify);
       return d;
     });
   }
 
-  function invitacion(f) {
+  function puerta(f) {
     return api('estado?folio=' + encodeURIComponent(f)).then(function (e) {
       if (e.tuya) return archivo(f);
       if (!e.nombre) { mensaje('No encontramos esta pieza.'); return; }
-      $('inv-pieza').textContent = e.nombre.toUpperCase();
-      $('inv-folio').textContent = f;
+      titulos(e.nombre, f);
       if (!e.invitacion) { mensaje('Esta pieza no tiene una invitación activa.'); return; }
-      ver('v-invitacion');
-      // si ya tiene sesión pero esta pieza no es suya, igual puede canjear
+      ver(e.activada ? 'v-acceso' : 'v-invitacion');
+      if (!soportado) {
+        var t = 'Este navegador no puede usar Face ID. Ábrelo en Safari (iPhone) o Chrome (Android).';
+        $(e.activada ? 'a-acceso' : 'a-canjear').textContent = t;
+      }
     });
   }
 
   function mias() {
     return api('mias').then(function (d) {
-      if (!d.sesion) { ver('v-enlace'); pie(false); return; }
+      if (!d.sesion || !d.piezas.length) { mensaje('Acerca tu celular a tu pieza GARA para abrirla.'); pie(false); return; }
       if (d.piezas.length === 1) { folio = d.piezas[0].folio; history.replaceState(null, '', '/puntada/?p=' + encodeURIComponent(folio)); return archivo(folio); }
       var l = $('mias-lista'); l.innerHTML = '';
       d.piezas.forEach(function (x) {
         var a = document.createElement('a'); a.href = '/puntada/?p=' + encodeURIComponent(x.folio);
         a.textContent = x.pieza; var s = document.createElement('small'); s.textContent = x.folio + (x.para ? ' · Hecha para ' + x.para : ''); a.appendChild(s); l.appendChild(a);
       });
-      if (!d.piezas.length) { mensaje('Todavía no tienes piezas vinculadas a ' + d.correo + '.'); pie(true); return; }
       ver('v-mias'); pie(true);
     });
   }
 
-  // ---- formularios ----
+  // ---- canjear el código y registrar Face ID ----
   $('codigo').addEventListener('input', function (e) {
     var v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
     e.target.value = v.replace(/(.{4})(?=.)/g, '$1-');
@@ -96,46 +105,41 @@
   $('f-canjear').addEventListener('submit', function (e) {
     e.preventDefault();
     var b = e.target.querySelector('button'), a = $('a-canjear');
+    if (!soportado) return;
     b.disabled = true; a.className = 'aviso'; a.textContent = '';
-    api('canjear', { folio: folio, codigo: $('codigo').value, correo: $('correo').value }).then(function (d) {
-      b.disabled = false;
-      if (d.ok) { $('enviado-texto').textContent = d.mensaje; ver('v-enviado'); return; }
-      a.className = 'aviso error'; a.textContent = d.error || 'Algo falló. Intenta de nuevo.';
-      if (d.yaActivada) { a.textContent += ' '; }
+    api('canjear', { folio: folio, codigo: $('codigo').value }).then(function (d) {
+      if (!d.ok) { b.disabled = false; a.className = 'aviso error'; a.textContent = d.error || 'Algo falló. Intenta de nuevo.'; if (d.yaActivada) setTimeout(function () { ver('v-acceso'); }, 1600); return; }
+      return W.startRegistration({ optionsJSON: d.opciones }).then(function (resp) {
+        a.textContent = 'Abriendo…';
+        return api('registrar', { token: d.token, respuesta: resp });
+      }).then(function (r) {
+        b.disabled = false;
+        if (!r.ok) { a.className = 'aviso error'; a.textContent = r.error; return; }
+        archivo(r.folio);
+      }).catch(function (er) { b.disabled = false; a.className = 'aviso error'; a.textContent = textoError(er) + ' Tu código sigue sin usarse.'; });
     });
   });
-  $('f-enlace').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var b = e.target.querySelector('button'), a = $('a-enlace');
+
+  // ---- volver a entrar con Face ID ----
+  $('b-acceso').addEventListener('click', function () {
+    var b = this, a = $('a-acceso');
+    if (!soportado) return;
     b.disabled = true; a.className = 'aviso'; a.textContent = '';
-    api('enlace', { correo: $('correo2').value }).then(function (d) {
-      b.disabled = false;
-      if (d.ok) { $('enviado-texto').textContent = d.mensaje; ver('v-enviado'); return; }
-      a.className = 'aviso error'; a.textContent = d.error || 'Algo falló. Intenta de nuevo.';
+    api('acceso-opciones', { folio: folio }).then(function (d) {
+      if (!d.ok) { b.disabled = false; a.className = 'aviso error'; a.textContent = d.error; return; }
+      return W.startAuthentication({ optionsJSON: d.opciones }).then(function (resp) {
+        return api('acceso', { token: d.token, respuesta: resp });
+      }).then(function (r) {
+        b.disabled = false;
+        if (!r.ok) { a.className = 'aviso error'; a.textContent = r.error; return; }
+        archivo(r.folio);
+      }).catch(function (er) { b.disabled = false; a.className = 'aviso error'; a.textContent = (er && er.name === 'NotAllowedError') ? 'No te reconoció. Si esta pieza es tuya, vuelve a intentarlo; si cambiaste de celular, escríbenos.' : textoError(er); });
     });
   });
-  document.querySelectorAll('[data-ir]').forEach(function (b) { b.onclick = function () { ver(b.getAttribute('data-ir')); }; });
 
   // ---- arranque ----
-  if (hash.get('activar')) {
-    mensaje('Confirmando tu correo…');
-    api('confirmar', { token: hash.get('activar') }).then(function (d) {
-      if (!d.ok) { mensaje(d.error || 'No se pudo confirmar.'); return; }
-      folio = d.folio; history.replaceState(null, '', '/puntada/?p=' + encodeURIComponent(folio));
-      archivo(folio);
-    });
-  } else if (hash.get('entrar')) {
-    mensaje('Entrando…');
-    api('entrar', { token: hash.get('entrar') }).then(function (d) {
-      if (!d.ok) { mensaje(d.error || 'No se pudo entrar.'); $('pie').innerHTML = ''; var b = document.createElement('button'); b.className = 'enlace'; b.textContent = 'Pedir un enlace nuevo'; b.onclick = function () { ver('v-enlace'); }; $('pie').appendChild(b); return; }
-      folio ? archivo(folio) : mias();
-    });
-  } else if (folio) {
-    // ¿ya es el dueño con sesión? si no, mostrar la invitación
-    api('archivo?folio=' + encodeURIComponent(folio)).then(function (d) {
-      if (d.ok) return archivo(folio);
-      return invitacion(folio);
-    });
+  if (folio) {
+    api('archivo?folio=' + encodeURIComponent(folio)).then(function (d) { return d.ok ? archivo(folio) : puerta(folio); });
   } else {
     mias();
   }

@@ -54,8 +54,7 @@ td{padding:8px 4px;border-bottom:1px solid var(--oro2)}
         <button type="button" id="copiar" class="secundario">Copiar código</button>
       </div>
       <div class="caja">
-        <label class="dato" for="correo-asignado">Correo del destinatario (opcional)</label>
-        <div class="campo"><input id="correo-asignado" class="correo" type="email" placeholder="Si lo pones, solo ese correo podrá abrirla"></div>
+        <p class="mini">El dueño abre la invitación con este código y su Face ID o huella. Si cambia de celular, usa "Sustituir" y dale un código nuevo.</p>
         <div class="fila">
           <button type="button" id="emitir">Emitir código</button>
           <button type="button" id="sustituir" class="secundario">Sustituir (se perdió)</button>
@@ -71,6 +70,10 @@ td{padding:8px 4px;border-bottom:1px solid var(--oro2)}
         <div class="campo"><label class="dato" for="c-pieza">Nombre de la pieza</label><input id="c-pieza" class="correo"></div>
         <div class="campo"><label class="dato" for="c-para">Hecha para</label><input id="c-para" class="correo"></div>
       </div>
+      <div class="fila">
+        <div class="campo"><label class="dato" for="c-regalo-de">Mensaje de quien la regala · De</label><input id="c-regalo-de" class="correo" placeholder="Leslie"></div>
+      </div>
+      <div class="campo"><label class="dato" for="c-regalo">Mensaje de regalo (opcional, solo lo ve el dueño)</label><textarea id="c-regalo" style="min-height:90px"></textarea></div>
       <div class="campo"><label class="dato" for="c-nota">Nota</label><textarea id="c-nota"></textarea></div>
       <div class="campo"><label class="dato" for="c-firma">Firma</label><input id="c-firma" class="correo" placeholder="Rair Rios"></div>
       <p class="dato">Historia de fabricación</p>
@@ -92,6 +95,6 @@ td{padding:8px 4px;border-bottom:1px solid var(--oro2)}
     <div class="caja"><p class="dato">Todas las piezas</p><table id="tabla"></table></div>
   </div>
 </main>
-<script src="/taller/taller.js?v=1"></script>
+<script src="/taller/taller.js?v=2"></script>
 </body>
 </html>

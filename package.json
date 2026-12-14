@@ -3,6 +3,7 @@
   "private": true,
   "description": "Sitio GARA (estático) + funciones de La Última Puntada",
   "dependencies": {
-    "@netlify/blobs": "^11.1.13"
+    "@netlify/blobs": "^11.1.13",
+    "@simplewebauthn/server": "^13.3.3"
   }
 }
