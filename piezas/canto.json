@@ -1,0 +1,41 @@
+{
+  "plantilla": "more",
+  "slug": "canto",
+  "nombre": "Canto",
+  "numero": "000153",
+  "codigo": "GA-NC-26-000153",
+  "propietario": "Ing. Dante Rodríguez",
+  "saludo": "Ing. Dante",
+  "fecha": "15 de diciembre de 2026",
+  "historia": "Canto nace de un nombre que ya traía su propia historia: Dante, el poeta que contó su viaje en cantos, uno tras otro, hasta llegar a la luz. Esta pieza está hecha para acompañar otro viaje, el de un ingeniero de San Luis Potosí, tierra de altiplano, de cantera y de caminos largos. Su piel Honey, cálida como la luz de la tarde sobre la cantera, guarda un grano fino que se irá revelando con el uso. No fue pensada como un objeto más, sino como un regalo que dice, sin palabras, que alguien pensó en él puntada por puntada.",
+  "descripcion": "Su forma de caja abre con un cierre metálico de dientes oscuros, y su jalador de piel lleva el sello GARA grabado de lado a lado. Al frente, su nombre en dorado. Con el tiempo, su miel se volverá más profunda y cada viaje dejará su huella. Elaborado a mano para el Ing. Dante Rodríguez, Canto es un ejemplar único hecho para acompañarlo a donde lo lleve el camino. Cálido por fuera. Un viaje por dentro.",
+  "color": "Honey con grano natural",
+  "materiales": [
+    "Piel Honey con grano natural",
+    "Forma estructurada tipo caja",
+    "Cierre metálico",
+    "Jalador lateral con grabado GARA",
+    "Nombre grabado en dorado",
+    "Costura en hilo miel"
+  ],
+  "craftNote": "Pieza real fotografiada: frente con su nombre en dorado, tres cuartos y perfil con el jalador.",
+  "accent": "#b8702e",
+  "swatch": "cognac",
+  "fotos": [
+    "entradas/canto/foto1.png",
+    "entradas/canto/foto2.png",
+    "entradas/canto/foto3.png"
+  ],
+  "rolesFotos": [
+    "portada",
+    "alterna",
+    "detalle"
+  ],
+  "recorte": "entradas/canto/recorte.png",
+  "certificado": "entradas/canto/certificado.pdf",
+  "margenRecorte": {
+    "arriba": 0.32,
+    "izquierda": 0.04,
+    "derecha": 0.04
+  }
+}

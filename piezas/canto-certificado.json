@@ -1,0 +1,18 @@
+{
+  "base": "tools/certificado-base.png",
+  "foto": "entradas/canto/foto1.png",
+  "fotoPos": "centre",
+  "nombre": "CANTO",
+  "subtitulo": "NECESER GARA / EJEMPLAR ÚNICO",
+  "codigo": "GA-NC-26-000153",
+  "propietario": "Ing. Dante Rodríguez",
+  "fecha": "15 de diciembre de 2026",
+  "detalles": [
+    "Piel Honey con grano natural · Forma tipo caja",
+    "Cierre metálico · Jalador con grabado GARA · Nombre en dorado"
+  ],
+  "firma": "Ing. Dante Rodríguez",
+  "url": "https://garaleathergoods.mx/verify/gara-000153/",
+  "titulo": "Certificado GARA — Canto · GA-NC-26-000153",
+  "salida": "entradas/canto/certificado.pdf"
+}
