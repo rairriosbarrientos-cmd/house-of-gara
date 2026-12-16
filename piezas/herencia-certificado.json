@@ -1,0 +1,18 @@
+{
+  "base": "tools/certificado-base.png",
+  "foto": "entradas/herencia/foto1.png",
+  "nombre": "HERENCIA",
+  "subtitulo": "CARTERA GARA / EJEMPLAR ÚNICO",
+  "codigo": "GA-CB-26-000154",
+  "propietario": "Brandon Williams Bolaina Villegas",
+  "fecha": "16 de diciembre de 2026",
+  "material": "Piel genuina de mantarraya",
+  "detalles": [
+    "Ojo de mantarraya al frente · Formato tríptico",
+    "Interior pull-up rojo vino · Costura arena · Ventana para ID"
+  ],
+  "firma": "Brandon W. Bolaina Villegas",
+  "url": "https://garaleathergoods.mx/verify/gara-000154/",
+  "titulo": "Certificado GARA — Herencia · GA-CB-26-000154",
+  "salida": "entradas/herencia/certificado.pdf"
+}

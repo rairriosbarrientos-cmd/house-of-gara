@@ -1,0 +1,42 @@
+{
+  "plantilla": "nazas",
+  "slug": "herencia",
+  "nombre": "Herencia",
+  "numero": "000154",
+  "codigo": "GA-CB-26-000154",
+  "propietario": "Brandon Williams Bolaina Villegas",
+  "saludo": "Brandon",
+  "fecha": "16 de diciembre de 2026",
+  "historia": "Herencia es la segunda pieza que un padre encargó para sus hijos, y la que eligió para Brandon. Es de mantarraya, una piel tan dura que durante siglos se usó para forrar empuñaduras de espadas, cubierta de pequeñas perlas que no se gastan con el tiempo. Al centro lleva el ojo: la marca blanca que el animal tenía en el lomo y que ninguna otra pieza puede repetir. Por dentro, la piel rojo vino guarda vetas vivas, como el carácter que se forma trabajando al lado de un padre.",
+  "descripcion": "Abre en tres partes, con ranuras para tarjetas a cada lado y ventana para identificación al centro. Con el uso, sus perlas tomarán un brillo propio y el rojo vino se volverá más profundo. Elaborada a mano para Brandon Williams Bolaina Villegas, Herencia hace pareja con Legado: dos piezas distintas para dos hermanos, salidas del mismo taller. Perla por fuera. Fuego por dentro.",
+  "color": "Mantarraya negra con interior rojo vino",
+  "materiales": [
+    "Piel genuina de mantarraya",
+    "Ojo de mantarraya al frente",
+    "Interior en piel pull-up rojo vino",
+    "Formato tríptico (trifold)",
+    "Ventana para identificación",
+    "Costura a mano tono arena"
+  ],
+  "craftNote": "Pieza real fotografiada: frente con ojo, interior abierto y reverso.",
+  "accent": "#8e2a2a",
+  "swatch": "negro",
+  "extra": [
+    [
+      "Fine full-grain cowhide",
+      "Piel genuina de mantarraya"
+    ]
+  ],
+  "fotos": [
+    "entradas/herencia/foto1.png",
+    "entradas/herencia/foto2.png",
+    "entradas/herencia/foto3.png"
+  ],
+  "recorte": "entradas/herencia/recorte.png",
+  "certificado": "entradas/herencia/certificado.pdf",
+  "margenRecorte": {
+    "arriba": 0.34,
+    "izquierda": 0.14,
+    "derecha": 0.14
+  }
+}
