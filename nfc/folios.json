@@ -32,6 +32,10 @@
    "nombre": "Atlante",
    "verify": "/verify/ga-cb-26-000150/"
   },
+  "GA-CB-26-000154": {
+   "nombre": "Herencia",
+   "verify": "/verify/ga-cb-26-000154/"
+  },
   "GA-EL-26-000136": {
    "nombre": "Oráculo",
    "verify": "/verify/ga-el-26-000136/"
