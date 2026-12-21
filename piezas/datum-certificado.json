@@ -1,0 +1,18 @@
+{
+  "base": "tools/certificado-base.png",
+  "foto": "entradas/datum/foto3.png",
+  "fotoPos": "centre",
+  "nombre": "DATUM",
+  "subtitulo": "NECESER GARA / EJEMPLAR ÚNICO",
+  "codigo": "GA-NC-26-000155",
+  "propietario": "Arq. Rogelio Ríos Barrientos",
+  "fecha": "21 de diciembre de 2026",
+  "detalles": [
+    "Piel camel envejecida · Forma tipo caja · Costura dorada",
+    "Cierre verde olivo · Asa con grabado GARA · Nombre en dorado"
+  ],
+  "firma": "Arq. Rogelio Ríos Barrientos",
+  "url": "https://garaleathergoods.mx/verify/gara-000155/",
+  "titulo": "Certificado GARA — Datum · GA-NC-26-000155",
+  "salida": "entradas/datum/certificado.pdf"
+}
