@@ -36,6 +36,10 @@
    "nombre": "Herencia",
    "verify": "/verify/ga-cb-26-000154/"
   },
+  "GA-CL-26-000156": {
+   "nombre": "Grana",
+   "verify": "/verify/ga-cl-26-000156/"
+  },
   "GA-EL-26-000136": {
    "nombre": "Oráculo",
    "verify": "/verify/ga-el-26-000136/"
