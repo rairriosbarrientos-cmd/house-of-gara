@@ -1,0 +1,18 @@
+{
+  "base": "tools/certificado-base.png",
+  "foto": "entradas/grana/foto2.png",
+  "fotoPos": "centre",
+  "nombre": "GRANA",
+  "subtitulo": "CLUTCH GARA / EJEMPLAR ÚNICO",
+  "codigo": "GA-CL-26-000156",
+  "propietario": "Lic. Miriam Téllez Barrientos",
+  "fecha": "24 de diciembre de 2026",
+  "detalles": [
+    "Piel pull-up rojo vino · Cierre rojo · Costura arena",
+    "Muñequera desmontable · Herrajes dorados · Sello GARA"
+  ],
+  "firma": "Lic. Miriam Téllez Barrientos",
+  "url": "https://garaleathergoods.mx/verify/gara-000156/",
+  "titulo": "Certificado GARA — Grana · GA-CL-26-000156",
+  "salida": "entradas/grana/certificado.pdf"
+}

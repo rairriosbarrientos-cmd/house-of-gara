@@ -1,0 +1,35 @@
+{
+  "plantilla": "more",
+  "slug": "grana",
+  "nombre": "Grana",
+  "numero": "000156",
+  "codigo": "GA-CL-26-000156",
+  "propietario": "Lic. Miriam Téllez Barrientos",
+  "saludo": "Miriam",
+  "fecha": "24 de diciembre de 2026",
+  "subtitulo": "Clutch GARA · Ejemplar único",
+  "subtituloCertificado": "CLUTCH GARA / EJEMPLAR ÚNICO",
+  "historia": "Grana nace en El Ciruelar, en el municipio de Atoyac de Álvarez, Guerrero. Su nombre viene de la grana cochinilla, el rojo que México le dio al mundo: un pequeño insecto de los nopales que durante siglos tiñó los mantos de reyes y cardenales en Europa, y que llegó a ser, después de la plata, el tesoro más valioso de la Nueva España. Esta pieza lleva ese mismo rojo profundo en una piel pull-up que, al moverse, deja ver vetas encendidas, como si el color estuviera vivo bajo la superficie.",
+  "descripcion": "Un clutch plano de líneas limpias, con cierre rojo de lado a lado, muñequera desmontable con mosquetón dorado y el sello GARA en dorado al frente, en la muñequera y en el jalador. Ligero en la mano y justo para lo esencial, de un día de clases a una noche especial. Elaborada a mano para la Lic. Miriam Téllez Barrientos, maestra de inglés, como regalo de su sobrino. Grana es un ejemplar único para quien enseña que cada palabra tiene su color. Un rojo que se entiende en cualquier idioma.",
+  "color": "Rojo vino pull-up con vetas encendidas",
+  "materiales": [
+    "Piel pull-up rojo vino con vetas",
+    "Cierre rojo con jalador grabado GARA",
+    "Muñequera desmontable con grabado GARA",
+    "Mosquetón y herrajes dorados",
+    "Sello GARA en dorado al frente",
+    "Costura a mano tono arena"
+  ],
+  "craftNote": "Pieza real fotografiada: de frente con su muñequera, colgada y con la muñequera cruzada.",
+  "accent": "#8e1f24",
+  "swatch": "cognac",
+  "fotos": [
+    "entradas/grana/foto1.png",
+    "entradas/grana/foto2.png",
+    "entradas/grana/foto3.png"
+  ],
+  "rolesFotos": ["portada", "alterna", "detalle"],
+  "recorte": "entradas/grana/recorte.png",
+  "certificado": "entradas/grana/certificado.pdf",
+  "margenRecorte": {"arriba": 0.36, "izquierda": 0.10, "derecha": 0.10}
+}
