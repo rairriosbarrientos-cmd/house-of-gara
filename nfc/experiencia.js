@@ -290,15 +290,17 @@
   }
 
   // ---------- 3. recordatorio de cuidado ----------
+  var cuidadoPedido = false; // evita botones repetidos si la red tarda más que los reintentos
   function cuidado() {
     var d = datos();
     if (!d.codigo || d.disponible) return;
     var titulo = null, ps = document.querySelectorAll('section > p');
     for (var i = 0; i < ps.length; i++) if (/^\s*Cuidados\s*$/i.test(ps[i].textContent)) { titulo = ps[i]; break; }
-    if (!titulo || document.querySelector('.gx-cuidado')) return;
+    if (!titulo || cuidadoPedido || document.querySelector('.gx-cuidado')) return;
+    cuidadoPedido = true;
     var url = '/nfc/cuidado/' + d.codigo.toLowerCase() + '.ics';
     fetch(url, { method: 'HEAD' }).then(function (r) {
-      if (!r.ok) return;
+      if (!r.ok || document.querySelector('.gx-cuidado')) return;
       estilos();
       var a = document.createElement('a');
       a.className = 'gx-cuidado font-data';
