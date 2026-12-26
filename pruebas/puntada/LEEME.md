@@ -7,4 +7,5 @@ SITIO=/ruta/al/sitio PUERTO=8120 node servidor.mjs
 # en otra:
 node faceid.cjs                            # 19 comprobaciones con Face ID simulado (Chrome)
 node boton.cjs                             # botón en la verificación (Playwright)
+GARA_ALMACEN_DIR=/tmp/almacen node bitacora.cjs   # 14 comprobaciones de la Bitácora de viaje (ubicación simulada)
 ```
