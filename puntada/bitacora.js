@@ -1,4 +1,4 @@
-// GARA · La Última Puntada — Bitácora de viaje de la pieza.
+// GARA · La Última Puntada — Bitácora de viaje de la pieza (diario + pasaporte de sellos).
 // Solo el dueño la ve y la llena (sesión con Face ID). El celular manda su ubicación una vez,
 // el servidor la convierte en el poblado más cercano y guarda solo ese nombre: nunca la ubicación exacta.
 (function () {
@@ -23,6 +23,10 @@
       return r.json().catch(function () { return {}; }).then(function (d) { d.status = r.status; return d; });
     }).catch(function () { return { ok: false, status: 0, error: 'Sin conexión. Intenta de nuevo.' }; });
   }
+  // Un número estable a partir del id del lugar: cada sello conserva su forma, tinta y giro.
+  function semilla(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+  var TINTAS = ['#e2bf78', '#d98c7a', '#9fc0a8', '#cdb7e0', '#efe3c8', '#e6a25c'];
+  var FORMAS = ['', 'circulo', 'ovalo'];
 
   var folio = null, ocupado = false;
 
@@ -37,39 +41,73 @@
 
   function mapa(d) {
     var s = $('bt-mapa'); while (s.firstChild) s.removeChild(s.firstChild);
+    var defs = el('defs', {}, true);
+    var g = el('linearGradient', { id: 'bt-oro', x1: '0', y1: '0', x2: '1', y2: '1' }, true);
+    g.appendChild(el('stop', { offset: '0', 'stop-color': '#fff1c9' }, true));
+    g.appendChild(el('stop', { offset: '.5', 'stop-color': '#e2bf78' }, true));
+    g.appendChild(el('stop', { offset: '1', 'stop-color': '#b38443' }, true));
+    defs.appendChild(g);
+    var f = el('filter', { id: 'bt-brillo', x: '-20%', y: '-20%', width: '140%', height: '140%' }, true);
+    f.appendChild(el('feGaussianBlur', { stdDeviation: '2', result: 'b' }, true));
+    var m = el('feMerge', {}, true); m.appendChild(el('feMergeNode', { 'in': 'b' }, true)); m.appendChild(el('feMergeNode', { 'in': 'SourceGraphic' }, true));
+    f.appendChild(m); defs.appendChild(f); s.appendChild(defs);
+    // retícula de meridianos y paralelos cada 4°
+    var red = '';
+    for (var lo = -116; lo < LON1; lo += 4) { var x = xy({ lon: lo, lat: LAT0 })[0].toFixed(1); red += 'M' + x + ' 0V' + H; }
+    for (var la = 16; la < LAT1; la += 4) { var y = xy({ lon: LON0, lat: la })[1].toFixed(1); red += 'M0 ' + y + 'H' + W; }
+    s.appendChild(el('path', { d: red, 'class': 'bt-red' }, true));
     s.appendChild(el('path', { d: MEXICO, 'class': 'bt-pais' }, true));
-    var ruta = [d.origen].concat(d.lugares).filter(dentro).map(xy);
-    if (ruta.length > 1) s.appendChild(el('path', { d: 'M' + ruta.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L'), 'class': 'bt-ruta' }, true));
-    ruta.forEach(function (p, i) {
-      var ult = i === ruta.length - 1 && i > 0;
-      s.appendChild(el('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: i === 0 ? 3.6 : ult ? 4.4 : 3, 'class': i === 0 ? 'bt-taller' : ult ? 'bt-ultimo' : 'bt-punto' }, true));
+    var pts = [d.origen].concat(d.lugares).filter(dentro).map(xy);
+    if (pts.length > 1) s.appendChild(el('path', { d: 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L'), 'class': 'bt-ruta', pathLength: '1' }, true));
+    pts.forEach(function (p, i) {
+      if (i === 0) {
+        s.appendChild(el('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 7.5, fill: '#170d07', stroke: '#e2bf78', 'stroke-width': '.8' }, true));
+        s.appendChild(el('image', { href: '/brand/gara-flower-official.png', x: (p[0] - 6).toFixed(1), y: (p[1] - 6).toFixed(1), width: 12, height: 12, 'class': 'bt-flor' }, true));
+        return;
+      }
+      var ult = i === pts.length - 1, retraso = (0.4 + 2.2 * i / pts.length).toFixed(2) + 's';
+      if (ult) s.appendChild(el('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 3.2, 'class': 'bt-halo' }, true));
+      s.appendChild(el('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: ult ? 3.6 : 2.6, 'class': 'bt-pt', style: 'animation-delay:' + retraso }, true));
     });
+  }
+
+  function sello(x, origen) {
+    var n = semilla(x.id || 'taller');
+    var li = el('li', { 'class': 'bt-sello ' + (origen ? 'origen circulo' : FORMAS[n % FORMAS.length]) });
+    li.style.setProperty('--giro', ((n % 15) - 7) + 'deg');
+    if (!origen) li.style.color = TINTAS[(n >> 3) % TINTAS.length];
+    var top = el('span', { 'class': 's-top' }); top.textContent = origen ? 'Origen' : (x.estado || 'Lugar'); li.appendChild(top);
+    if (origen) li.appendChild(el('img', { src: '/brand/gara-flower-official.png', alt: '' }));
+    var nom = el('span', { 'class': 's-nombre' }); nom.textContent = x.nombre; li.appendChild(nom);
+    var fe = el('span', { 'class': 's-fecha' }); fe.textContent = origen ? (x.estado.split(',')[0] + (x.fecha ? ' · ' + fecha(x.fecha) : '')) : fecha(x.fecha); li.appendChild(fe);
+    if (!origen) {
+      var q = el('button', { type: 'button', 'class': 'bt-quitar', 'aria-label': 'Quitar ' + x.nombre }); q.textContent = '×';
+      q.onclick = function () {
+        if (!confirm('¿Quitar ' + x.nombre + ' de tu diario?')) return;
+        api('bitacora/quitar', { folio: folio, id: x.id }).then(function (r) { if (r.ok) pintar(r); else aviso(r.error, true); });
+      };
+      li.appendChild(q);
+    }
+    return li;
   }
 
   function lista(d) {
     var l = $('bt-lista'); l.innerHTML = '';
-    var items = d.lugares.slice().reverse();
-    items.forEach(function (x, i) {
-      var li = el('li', { 'class': i === 0 ? 'ultimo' : '' });
-      var t = el('div'); var b = el('b'); b.textContent = x.nombre; t.appendChild(b);
-      var sm = el('small'); sm.textContent = (x.estado ? x.estado + ' · ' : '') + fecha(x.fecha); t.appendChild(sm);
-      li.appendChild(t);
-      var q = el('button', { type: 'button', 'class': 'bt-quitar', 'aria-label': 'Quitar ' + x.nombre }); q.textContent = 'Quitar';
-      q.onclick = function () {
-        if (!confirm('¿Quitar ' + x.nombre + ' de tu bitácora?')) return;
-        api('bitacora/quitar', { folio: folio, id: x.id }).then(function (r) { if (r.ok) pintar(r); else aviso(r.error, true); });
-      };
-      li.appendChild(q); l.appendChild(li);
-    });
-    var o = el('li', { 'class': 'origen' }); var od = el('div'); var ob = el('b'); ob.textContent = d.origen.nombre; od.appendChild(ob);
-    var os = el('small'); os.textContent = d.origen.estado + (d.desde ? ' · ' + fecha(d.desde) : ''); od.appendChild(os); o.appendChild(od); l.appendChild(o);
+    d.lugares.slice().reverse().forEach(function (x) { l.appendChild(sello(x, false)); });
+    l.appendChild(sello({ nombre: d.origen.nombre, estado: d.origen.estado, fecha: d.desde }, true));
+  }
+
+  function contar(id, fin) {
+    var e = $(id), ini = parseInt((e.textContent || '0').replace(/\D/g, ''), 10) || 0, t0 = null;
+    if (ini === fin || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { e.textContent = fin.toLocaleString('es-MX'); return; }
+    function paso(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 900); e.textContent = Math.round(ini + (fin - ini) * (1 - Math.pow(1 - k, 3))).toLocaleString('es-MX'); if (k < 1) requestAnimationFrame(paso); }
+    requestAnimationFrame(paso);
   }
 
   function pintar(d) {
     mapa(d); lista(d);
-    $('bt-lugares').textContent = d.lugares.length;
-    $('bt-km').textContent = d.km.toLocaleString('es-MX');
-    var t = tiempo(d.desde); $('bt-tiempo').textContent = t[0]; $('bt-tiempo-u').textContent = t[1];
+    contar('bt-lugares', d.lugares.length); contar('bt-km', d.km);
+    var t = tiempo(d.desde); contar('bt-tiempo', t[0]); $('bt-tiempo-u').textContent = t[1];
   }
   function aviso(t, error) { var a = $('bt-aviso'); a.textContent = t || ''; a.className = 'aviso' + (error ? ' error' : ''); }
 
@@ -83,21 +121,22 @@
         if (!r.ok) { aviso(r.error || 'Algo falló. Intenta de nuevo.', true); return; }
         pintar(r);
         var u = r.lugares[r.lugares.length - 1];
-        aviso(r.repetido ? 'Este lugar ya está en tu bitácora.' : (u ? 'Listo: ' + u.nombre + (u.estado ? ', ' + u.estado : '') + '.' : ''));
+        aviso(r.repetido ? 'Este lugar ya está sellado en tu diario.' : (u ? 'Sellado: ' + u.nombre + (u.estado ? ', ' + u.estado : '') + '.' : ''));
       });
     }, function (e) {
       ocupado = false; b.disabled = false;
-      aviso(e && e.code === 1 ? 'Para registrar el lugar, permite la ubicación para este sitio en tu navegador.' : 'No pudimos saber dónde estás. Intenta de nuevo.', true);
+      aviso(e && e.code === 1 ? 'Para sellar el lugar, permite la ubicación para este sitio en tu navegador.' : 'No pudimos saber dónde estás. Intenta de nuevo.', true);
     }, { enableHighAccuracy: false, timeout: 20000, maximumAge: 0 });
   }
 
   window.GaraBitacora = {
-    cargar: function (f) {
+    cargar: function (f, pieza) {
       folio = f;
+      if (pieza) $('bt-pieza').textContent = pieza;
       return api('bitacora?folio=' + encodeURIComponent(f)).then(function (d) {
         var caja = $('ar-bitacora-caja');
         if (!d.ok) { caja.classList.add('oculto'); return; }
-        pintar(d); aviso(''); caja.classList.remove('oculto');
+        caja.classList.remove('oculto'); pintar(d); aviso('');
       });
     }
   };

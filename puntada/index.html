@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f6efe2">
 <title>La Última Puntada — GARA</title>
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="/puntada/puntada.css?v=3">
+<link rel="stylesheet" href="/puntada/puntada.css?v=4">
 </head>
 <body>
 <main class="envoltura">
@@ -64,17 +64,19 @@
     <section id="ar-historia-caja" class="historia oculto"><h2>Cómo se hizo</h2><div id="ar-historia"></div></section>
     <section id="ar-fotos-caja" class="oculto"><h2>Del taller</h2><div class="fotos" id="ar-fotos"></div></section>
     <section id="ar-bitacora-caja" class="bitacora oculto">
-      <h2>Bitácora</h2>
-      <svg id="bt-mapa" viewBox="0 0 320 210" role="img" aria-label="Mapa de los lugares donde ha estado tu pieza"></svg>
+      <p class="bt-eti">Diario de viaje</p>
+      <h2 class="bt-titulo">El camino de <i id="bt-pieza">tu pieza</i></h2>
+      <div class="bt-mapa-caja"><svg id="bt-mapa" viewBox="0 0 320 210" role="img" aria-label="Mapa de los lugares donde ha estado tu pieza"></svg></div>
       <div class="bt-nums">
-        <div><b id="bt-lugares">0</b><small class="dato">Lugares</small></div>
-        <div><b id="bt-km">0</b><small class="dato">Km recorridos</small></div>
-        <div><b id="bt-tiempo">0</b><small class="dato" id="bt-tiempo-u">Días juntos</small></div>
+        <div><b id="bt-lugares">0</b><small>Lugares</small></div>
+        <div><b id="bt-km">0</b><small>Kilómetros</small></div>
+        <div><b id="bt-tiempo">0</b><small id="bt-tiempo-u">Días juntos</small></div>
       </div>
-      <button type="button" id="bt-registrar">Registrar dónde estamos</button>
+      <button type="button" id="bt-registrar" class="bt-boton"><span aria-hidden="true">✦</span> Sellar este lugar</button>
       <p class="aviso" id="bt-aviso" role="status"></p>
-      <ol class="bt-lista" id="bt-lista"></ol>
-      <p class="aviso mini-ayuda">Solo tú ves esta bitácora. Guardamos el poblado más cercano, nunca tu ubicación exacta.</p>
+      <p class="bt-eti bt-eti-sellos">Pasaporte</p>
+      <ol class="bt-sellos" id="bt-lista"></ol>
+      <p class="bt-nota">Solo tú ves este diario. Guardamos el poblado más cercano, nunca tu ubicación exacta.</p>
     </section>
   </article>
 
@@ -84,7 +86,7 @@
   <p class="pie" id="pie"></p>
 </main>
 <script src="/puntada/webauthn.min.js?v=13.3.0"></script>
-<script src="/puntada/bitacora.js?v=1"></script>
+<script src="/puntada/bitacora.js?v=2"></script>
 <script src="/puntada/puntada.js?v=4"></script>
 </body>
 </html>
