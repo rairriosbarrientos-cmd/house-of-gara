@@ -66,6 +66,7 @@
       });
       $('ar-fotos-caja').classList.toggle('oculto', !(d.fotos || []).length);
       ver('v-archivo'); pie(true, d.verify);
+      if (window.GaraBitacora) window.GaraBitacora.cargar(d.folio);
       return d;
     });
   }

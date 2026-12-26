@@ -50,3 +50,22 @@ section h2{font-weight:500;font-size:13px;font-family:"GInter",system-ui,sans-se
 .regalo{text-align:center;margin:0 0 26px;padding:0 6px}
 .regalo .nota{font-style:italic;font-size:21px;color:var(--choco2)}
 .regalo .dato{margin-bottom:10px}
+.bitacora #bt-mapa{display:block;width:100%;height:auto;background:#efe5d4;border:1px solid var(--oro2)}
+.bt-pais{fill:#e3d4b8;stroke:#cdb894;stroke-width:.8}
+.bt-ruta{fill:none;stroke:var(--oro);stroke-width:1.6;stroke-dasharray:4 3;stroke-linejoin:round}
+.bt-punto{fill:var(--choco);stroke:var(--marfil);stroke-width:1.2}
+.bt-ultimo{fill:var(--oro);stroke:var(--marfil);stroke-width:1.4}
+.bt-taller{fill:var(--marfil);stroke:var(--choco);stroke-width:1.6}
+.bt-nums{display:flex;margin:18px 0;text-align:center}
+.bt-nums div{flex:1}
+.bt-nums b{display:block;font-weight:500;font-size:30px;color:var(--choco);line-height:1.1;font-feature-settings:"lnum" 1}
+.bt-nums small{font-size:9.5px}
+.bt-lista{list-style:none;margin:20px 0 0;padding:0}
+.bt-lista li{display:flex;align-items:center;gap:12px;padding:10px 0 10px 22px;border-bottom:1px solid var(--oro2);position:relative}
+.bt-lista li:before{content:"";position:absolute;left:2px;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;border:1.5px solid var(--choco)}
+.bt-lista li.ultimo:before{background:var(--oro);border-color:var(--oro)}
+.bt-lista li.origen:before{border-radius:2px}
+.bt-lista li div{flex:1}
+.bt-lista b{display:block;font-weight:500;font-size:19px;color:var(--choco)}
+.bt-lista small{font:400 11px "GInter",system-ui,sans-serif;letter-spacing:.08em;color:var(--suave)}
+.bt-quitar{width:auto;display:inline;background:none;color:var(--suave);padding:6px 4px;font-size:10px;letter-spacing:.14em}

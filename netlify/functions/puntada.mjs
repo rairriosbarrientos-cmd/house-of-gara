@@ -12,6 +12,9 @@
 //   GET  archivo?folio=               → contenido privado (solo con la sesión del dueño)
 //   GET  foto?folio=&id=              → foto privada (solo con la sesión del dueño)
 //   GET  mias                         → piezas del dueño con sesión
+//   GET  bitacora?folio=              → bitácora de viaje de la pieza (solo con la sesión del dueño)
+//   POST bitacora/agregar {folio,lat,lon} → agrega el poblado más cercano (no se guarda la ubicación exacta)
+//   POST bitacora/quitar {folio,id}   → borra un lugar de la bitácora
 //   POST salir
 //   POST taller/<accion>              → panel del taller (requiere la clave del taller)
 //
@@ -27,6 +30,7 @@ import {
   generateAuthenticationOptions, verifyAuthenticationResponse,
 } from '@simplewebauthn/server';
 import { almacen } from './puntada-lib/almacen.mjs';
+import { lugarCercano, km, TALLER } from './puntada-lib/lugar.mjs';
 import registro from '../../nfc/folios.json' with { type: 'json' };
 
 export const config = { path: '/api/puntada/*' };
@@ -316,6 +320,69 @@ async function mias(req, context) {
   return json({ ok: true, sesion: true, piezas: out });
 }
 
+// ---------- bitácora de viaje (solo el dueño la ve y la llena) ----------
+// Se guarda por invitación: si la pieza cambia de dueño (sustituir/revocar), el nuevo dueño empieza su propia bitácora.
+const BITACORA_MAX = 1000;
+const claveBitacora = (folio, inv) => 'bitacora/' + folio + '/' + inv.id;
+function resumenBitacora(inv, lugares) {
+  const ruta = [TALLER, ...lugares];
+  let total = 0;
+  for (let i = 1; i < ruta.length; i++) total += km(ruta[i - 1], ruta[i]);
+  return {
+    ok: true, desde: inv.activada || null, origen: TALLER, km: Math.round(total),
+    lugares: lugares.map((l) => ({ id: l.id, nombre: l.nombre, estado: l.estado, lat: l.lat, lon: l.lon, fecha: l.fecha, fuera: !!l.fuera })),
+  };
+}
+
+async function bitacora(req, context, url) {
+  const folio = normFolio(url.searchParams.get('folio'));
+  if (!piezas(context)[folio]) return err('No encontramos esta pieza.', 404);
+  const d = await dueno(req, folio);
+  if (d.error) return d.error;
+  const A = await almacen('gara-puntada');
+  const r = await A.leer(claveBitacora(folio, d.inv));
+  return json(resumenBitacora(d.inv, r?.valor?.lugares || []));
+}
+
+async function bitacoraCambiar(req, context, accion) {
+  const b = await req.json().catch(() => ({}));
+  const folio = normFolio(b.folio);
+  if (!piezas(context)[folio]) return err('No encontramos esta pieza.', 404);
+  const d = await dueno(req, folio);
+  if (d.error) return d.error;
+  const A = await almacen('gara-puntada');
+  const k = claveBitacora(folio, d.inv);
+  let nuevo = null, repetido = false;
+  if (accion === 'agregar') {
+    const lat = Number(b.lat), lon = Number(b.lon);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return err('No pudimos leer la ubicación.');
+    const lim = await limite('bitacora:' + folio, 40, 24 * 60 * MIN);
+    if (!lim.ok) return err('Ya registraste muchos lugares hoy. Intenta mañana.', 429);
+    nuevo = { id: crypto.randomBytes(8).toString('hex'), ...lugarCercano(lat, lon), fecha: new Date().toISOString() };
+  } else if (accion !== 'quitar') return err('No encontrada.', 404);
+  for (let i = 0; i < 5; i++) {
+    const r = await A.leer(k);
+    let lugares = r?.valor?.lugares || [];
+    if (nuevo) {
+      const ult = lugares[lugares.length - 1];
+      // el mismo lugar dos veces seguidas en menos de 6 horas no se repite
+      if (ult && ult.nombre === nuevo.nombre && ult.estado === nuevo.estado && ahora() - Date.parse(ult.fecha) < 6 * 60 * MIN) { repetido = true; break; }
+      if (lugares.length >= BITACORA_MAX) return err('La bitácora está llena.', 409);
+      lugares = [...lugares, nuevo];
+    } else {
+      lugares = lugares.filter((l) => l.id !== String(b.id || ''));
+    }
+    if (await A.escribir(k, { lugares }, r ? { etag: r.etag } : { nuevo: true })) {
+      return json({ ...resumenBitacora(d.inv, lugares), agregado: nuevo ? nuevo.id : null });
+    }
+  }
+  if (repetido) {
+    const r = await A.leer(k);
+    return json({ ...resumenBitacora(d.inv, r?.valor?.lugares || []), repetido: true });
+  }
+  return err('Intenta de nuevo.', 409);
+}
+
 // ---------- taller ----------
 async function taller(req, context, accion) {
   const ip = ipDe(req, context);
@@ -408,6 +475,7 @@ export default async (req, context) => {
       if (ruta === 'archivo') return await archivo(req, context, url);
       if (ruta === 'foto') return await foto(req, context, url);
       if (ruta === 'mias') return await mias(req, context);
+      if (ruta === 'bitacora') return await bitacora(req, context, url);
       return err('No encontrada.', 404);
     }
     if (req.method !== 'POST') return err('Método no permitido.', 405);
@@ -418,6 +486,7 @@ export default async (req, context) => {
     if (ruta === 'acceso-opciones') return await accesoOpciones(req, context);
     if (ruta === 'acceso') return await acceso(req, context);
     if (ruta === 'salir') return json({ ok: true }, 200, { 'set-cookie': cookieSesion(req, '', 0) });
+    if (ruta.startsWith('bitacora/')) return await bitacoraCambiar(req, context, ruta.slice(9));
     if (ruta.startsWith('taller/')) return await taller(req, context, ruta.slice(7));
     return err('No encontrada.', 404);
   } catch (e) {
