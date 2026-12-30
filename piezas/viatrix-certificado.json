@@ -1,0 +1,18 @@
+{
+  "base": "tools/certificado-base.png",
+  "foto": "entradas/viatrix/foto1.png",
+  "fotoPos": "centre",
+  "nombre": "VIATRIX",
+  "subtitulo": "CLUTCH GARA / EJEMPLAR ÚNICO",
+  "codigo": "GA-CL-26-000158",
+  "propietario": "Beatriz Rea López",
+  "fecha": "30 de diciembre de 2026",
+  "detalles": [
+    "Piel pull-up café miel · Cierre café · Costura arena",
+    "Muñequera desmontable · Mosquetón dorado · Sello GARA"
+  ],
+  "firma": "Beatriz Rea López",
+  "url": "https://garaleathergoods.mx/verify/gara-000158/",
+  "titulo": "Certificado GARA — Viatrix · GA-CL-26-000158",
+  "salida": "entradas/viatrix/certificado.pdf"
+}

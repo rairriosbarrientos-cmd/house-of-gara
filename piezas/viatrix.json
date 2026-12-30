@@ -1,0 +1,43 @@
+{
+  "plantilla": "more",
+  "slug": "viatrix",
+  "nombre": "Viatrix",
+  "numero": "000158",
+  "codigo": "GA-CL-26-000158",
+  "propietario": "Beatriz Rea López",
+  "saludo": "Beatriz",
+  "fecha": "30 de diciembre de 2026",
+  "subtitulo": "Clutch GARA · Ejemplar único",
+  "subtituloCertificado": "CLUTCH GARA / EJEMPLAR ÚNICO",
+  "historia": "Viatrix es una palabra del latín que quiere decir “la viajera”. Muchos piensan que de ahí viene el nombre Beatriz, que con los siglos se mezcló con la palabra que se usaba para la gente dichosa. Esta pieza se llama así porque su dueña trae las dos cosas en el nombre. Viene de Ciudad Manuel Doblado, Guanajuato, y la vida la fue llevando hasta El Ciruelar, en Atoyac de Álvarez, Guerrero, donde hizo su casa. Su piel también parece haber viajado: trae claros, sombras y líneas finas que se cruzan como caminos en un mapa, y va a seguir dibujando los que falten.",
+  "descripcion": "Un clutch plano de líneas limpias, en piel café miel que cambia de tono con la luz y con la mano. Lleva cierre de lado a lado, costura clara en la boca, muñequera desmontable con mosquetón dorado y el sello GARA grabado al frente, en la muñequera y en el jalador. Ligero y con espacio para lo de todos los días. Elaborada a mano para Beatriz Rea López, como regalo de su cuñado, quien la hizo. Viatrix es un ejemplar único para quien sabe que un camino largo también puede llevar a casa.",
+  "color": "Café miel pull-up con marcas naturales",
+  "materiales": [
+    "Piel pull-up café miel con marcas naturales",
+    "Cierre café con jalador grabado GARA",
+    "Muñequera desmontable con grabado GARA",
+    "Mosquetón dorado",
+    "Sello GARA grabado al frente",
+    "Costura a mano en tono arena y café"
+  ],
+  "craftNote": "Portada y detalle: pieza real fotografiada. La foto con modelo es una imagen ambientada.",
+  "accent": "#8a6034",
+  "swatch": "cafe",
+  "fotos": [
+    "entradas/viatrix/foto1.png",
+    "entradas/viatrix/foto2.png",
+    "entradas/viatrix/foto3.png"
+  ],
+  "rolesFotos": [
+    "portada",
+    "alterna",
+    "detalle"
+  ],
+  "recorte": "entradas/viatrix/recorte.png",
+  "certificado": "entradas/viatrix/certificado.pdf",
+  "margenRecorte": {
+    "arriba": 0.2,
+    "izquierda": 0.1,
+    "derecha": 0.1
+  }
+}
