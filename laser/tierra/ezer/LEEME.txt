@@ -1,0 +1,6 @@
+Tapa "Su tierra" de Ezer: Cahuatitán, Coyuca de Benítez (16.9944 N, 100.1239 O). 170 x 170 mm para caja de 20 x 20 cm.
+PNG: 10 líneas por mm (LaserGRBL, Line to Line). SVG: mismo dibujo en trazos, sin clip-path ni <use>.
+Regenerar: bajar las teselas terrarium zoom 12 (x 907-910, y 1848-1852) de s3.amazonaws.com/elevation-tiles-prod/terrarium/12/X/Y.png
+como t_X_Y.png, correr base.py (crea M.npy) y luego tapa.py con GARA_FONTS apuntando a la carpeta de fuentes
+(CG-600.ttf, CGI-500.ttf, IBMPlexMono-Medium.ttf; las mismas de laser/caja). Requiere matplotlib, scipy, svgpath2mpl.
+Costa y laguna trazadas a mano sobre el relieve; el río sigue el fondo del valle, es aproximado.
