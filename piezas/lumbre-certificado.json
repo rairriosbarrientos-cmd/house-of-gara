@@ -1,0 +1,18 @@
+{
+  "base": "tools/certificado-base.png",
+  "foto": "entradas/lumbre/foto1.png",
+  "fotoPos": "centre",
+  "nombre": "LUMBRE",
+  "subtitulo": "CLUTCH GARA / EJEMPLAR ÚNICO",
+  "codigo": "GA-CL-26-000157",
+  "propietario": "Eleazar Arzeta Mendoza",
+  "fecha": "30 de diciembre de 2026",
+  "detalles": [
+    "Piel pull-up café oscuro · Cierre dorado · Costura café",
+    "Muñequera desmontable · Herrajes dorados · Sello GARA"
+  ],
+  "firma": "Eleazar Arzeta Mendoza",
+  "url": "https://garaleathergoods.mx/verify/gara-000157/",
+  "titulo": "Certificado GARA — Lumbre · GA-CL-26-000157",
+  "salida": "entradas/lumbre/certificado.pdf"
+}

@@ -1,0 +1,43 @@
+{
+  "plantilla": "more",
+  "slug": "lumbre",
+  "nombre": "Lumbre",
+  "numero": "000157",
+  "codigo": "GA-CL-26-000157",
+  "propietario": "Eleazar Arzeta Mendoza",
+  "saludo": "Eleazar",
+  "fecha": "30 de diciembre de 2026",
+  "subtitulo": "Clutch GARA · Ejemplar único",
+  "subtituloCertificado": "CLUTCH GARA / EJEMPLAR ÚNICO",
+  "historia": "Lumbre es como se le dice en los pueblos de la Costa Grande de Guerrero al fuego de la cocina: el que se prende antes de que salga el sol y se apaga cuando ya comieron todos. Alrededor de la lumbre se calienta la casa, se platica el día y se cuida a la gente que uno quiere. Esta pieza lleva ese nombre porque su dueña viene de Cahuatitán, en Coyuca de Benítez, y porque hay fuegos que uno se lleva consigo aunque se mude lejos. Su piel café oscuro guarda vetas rojizas que se encienden con la luz, como la brasa que sigue viva bajo la ceniza.",
+  "descripcion": "Un clutch plano de líneas limpias, con cierre dorado de lado a lado, muñequera desmontable con mosquetón dorado y el sello GARA en dorado al frente, en la muñequera y en el jalador. Ligero en la mano y con espacio para lo de todos los días: llaves, teléfono, dinero y lo que haga falta. Elaborada a mano para Eleazar Arzeta Mendoza, como regalo y agradecimiento de quien la hizo. Lumbre es un ejemplar único para una mujer que da calor a donde llega. Un fuego que no se apaga.",
+  "color": "Café oscuro pull-up con vetas de brasa",
+  "materiales": [
+    "Piel pull-up café oscuro con vetas rojizas",
+    "Cierre de dientes dorados con jalador grabado GARA",
+    "Muñequera desmontable con grabado GARA",
+    "Mosquetón y herrajes dorados",
+    "Sello GARA en dorado al frente",
+    "Costura a mano tono café"
+  ],
+  "craftNote": "Pieza real fotografiada: de frente, en la mano y con su muñequera.",
+  "accent": "#7a3a24",
+  "swatch": "cafe",
+  "fotos": [
+    "entradas/lumbre/foto1.png",
+    "entradas/lumbre/foto2.png",
+    "entradas/lumbre/foto3.png"
+  ],
+  "rolesFotos": [
+    "portada",
+    "alterna",
+    "detalle"
+  ],
+  "recorte": "entradas/lumbre/recorte.png",
+  "certificado": "entradas/lumbre/certificado.pdf",
+  "margenRecorte": {
+    "arriba": 0.24,
+    "izquierda": 0.1,
+    "derecha": 0.1
+  }
+}
