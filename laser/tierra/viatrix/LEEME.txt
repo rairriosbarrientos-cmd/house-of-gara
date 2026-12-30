@@ -1,0 +1,4 @@
+Placa de la caja de Viatrix (Beatriz): Manuel Doblado -> Carolina del Norte -> El Ciruelar. MDF natural 3 mm, 170 x 170 mm.
+Teselas terrarium zoom 12: x 886-889, y 1805-1809 (Manuel Doblado) y x 904-906, y 1848-1850 (Atoyac). base.py crea G.npy y C.npy; luego placa.py
+con GARA_FONTS (carpeta de fuentes) y GARA_FLOR (../ezer/lujo/flor.json).
+Ubicación de El Ciruelar aproximada (17.170, -100.428): pendiente de confirmar por el dueño.
