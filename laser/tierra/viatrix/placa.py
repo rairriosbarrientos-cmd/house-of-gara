@@ -53,7 +53,7 @@ def curvas(M,c,x0,p,lv,gr,s=4):
             for i,j in zip(np.flatnonzero(e==1),np.flatnonzero(e==-1)):
                 if j-i>4 and np.hypot(*np.diff(q[i:j],axis=0).T).sum()>4:ax.plot(q[i:j,0],q[i:j,1],color='k',lw=pt(.42 if (l-gr[0])%gr[1]==0 else .19),solid_capstyle='round',clip_on=False)
 curvas(np.load('G.npy'),(512.4,471.6),xa,pa,range(1745,2500,35),(1745,175))
-curvas(np.load('C.npy'),(346.2,423.0),xb,pb,range(40,1500,40),(40,200))
+curvas(np.load('C.npy'),(346.2,426.0),xb,pb,range(40,1500,40),(40,200))
 marco(xa,y0,pw,y1-y0,.32);marco(xb,y0,pw,y1-y0,.32);marco(3,3,W-6,W-6,.5);marco(4.4,4.4,W-8.8,W-8.8,.2)
 # ruta punteada
 s=np.r_[0,np.cumsum(np.hypot(*np.diff(ruta,axis=0).T))];T=s[-1];p_=2.6;u=6.6
