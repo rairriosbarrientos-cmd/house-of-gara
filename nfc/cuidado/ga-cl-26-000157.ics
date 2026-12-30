@@ -5,20 +5,20 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:cuidado-ga-cl-26-000157@garaleathergoods.mx
-DTSTAMP:20261230T061604Z
+DTSTAMP:20261230T061956Z
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
 RRULE:FREQ=MONTHLY;INTERVAL=3;COUNT=12
-SUMMARY:Cuidado GARA · Hidrata tu Lumbre
-DESCRIPTION:Hora de consentir tu Lumbre:\n1. Límpiala con un paño seco o
-  apenas húmedo.\n2. Aplica un poco de acondicionador para piel y deja qu
- e absorba.\n3. Guárdala lejos del sol directo y la humedad.\n\nTu certif
- icado: https://garaleathergoods.mx/verify/gara-000157/
+SUMMARY:Cuidado GARA · Hidrata tu Ezer
+DESCRIPTION:Hora de consentir tu Ezer:\n1. Límpiala con un paño seco o a
+ penas húmedo.\n2. Aplica un poco de acondicionador para piel y deja que 
+ absorba.\n3. Guárdala lejos del sol directo y la humedad.\n\nTu certific
+ ado: https://garaleathergoods.mx/verify/gara-000157/
 URL:https://garaleathergoods.mx/verify/gara-000157/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hidrata tu Lumbre GARA
+DESCRIPTION:Hidrata tu Ezer GARA
 TRIGGER:PT10H
 END:VALARM
 END:VEVENT
