@@ -1,0 +1,3 @@
+Caja de envío GARA en cartón corrugado kraft, 170 x 170 mm (caja de 20 x 20). Sirve para todos los clientes.
+fuera: flor y "Ábrela despacio", sin la marca (por discreción en el envío). dentro: relieve de la bahía de Acapulco, costa trazada a mano.
+Teselas terrarium zoom 12: x 910-913, y 1851-1855. base.py crea A.npy; luego carton.py con GARA_FONTS y GARA_FLOR (../tierra/ezer/lujo/flor.json).
