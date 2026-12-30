@@ -44,6 +44,10 @@
    "nombre": "Ezer",
    "verify": "/verify/ga-cl-26-000157/"
   },
+  "GA-CL-26-000158": {
+   "nombre": "Viatrix",
+   "verify": "/verify/ga-cl-26-000158/"
+  },
   "GA-EL-26-000136": {
    "nombre": "Oráculo",
    "verify": "/verify/ga-el-26-000136/"
