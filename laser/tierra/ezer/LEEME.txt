@@ -8,3 +8,5 @@ Costa y laguna trazadas a mano sobre el relieve; el río sigue el fondo del vall
 VERSIÓN DE LUJO (la elegida va por aquí): negro mate con dorado.
 GARA_tapa_interior_Ezer: relieve cada 60 m, flor en el pueblo, nombre en el mar. GARA_tapa_exterior_monograma: igual para todas las cajas.
 Regenerar: M.npy (base.py) y luego lujo_tapas.py. lujo/flor.json = flor oficial con curvas limpias (lujo/flor.py).
+
+LA QUE SE GRABA: GARA_placa_MDF_Ezer_210x150mm (placa_mdf.py), MDF natural 3 mm, rectangular, para pegar dentro de la tapa de la caja negra.
