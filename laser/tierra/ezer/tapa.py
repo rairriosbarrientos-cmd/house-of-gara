@@ -77,8 +77,12 @@ linea(T(R),.42)
 # líneas de agua paralelas a la costa y a la orilla de la laguna
 d=distance_transform_edt(mar);ax.contour(X,Y,np.where(mar,d,0)[sl],levels=[6,13,22,33],colors='k',linewidths=pt(.13),linestyles='solid')
 d=distance_transform_edt(lagm);ax.contour(X,Y,np.where(lagm,d,0)[sl],levels=[5,12,21],colors='k',linewidths=pt(.13))
-ax.add_patch(plt.Circle(P,1.35,color='k',zorder=5));ax.add_patch(plt.Circle(P,2.8,fill=False,color='k',lw=pt(.3),zorder=5))
-esp(P[0]-4.6,P[1]+.95,'AQUÍ EMPEZÓ TODO',cg(8.2),.12,'right')
+K=json.load(open(os.path.join(HERE,'lujo/flor.json')));ar_=lambda p:.5*np.sum(p[:-1,0]*p[1:,1]-p[1:,0]*p[:-1,1])
+fq=[np.vstack([q,q[:1]]) if (q[0]!=q[-1]).any() else q for q in parse_path(K['ext']+K['pet']).to_polygons(closed_only=True)]
+a_=np.linspace(0,2*np.pi,90);fq.append(np.c_[np.cos(a_),np.sin(a_)]*K['cen'])
+fq=[(p if (ar_(p)>0)==(n_==0) else p[::-1]) for n_,p in enumerate(fq)]
+ax.add_patch(PathPatch(MP(np.vstack([p*4.7+P for p in fq]),sum([[MP.MOVETO]+[MP.LINETO]*(len(p)-2)+[MP.CLOSEPOLY] for p in fq],[])),color='k',lw=0,zorder=5))
+esp(P[0]-6.4,P[1]+.95,'AQUÍ EMPEZÓ TODO',cg(8.2),.12,'right')
 esp(mx0+7,my1-5.1,'OCÉANO PACÍFICO',cg(8),.12,'left')
 ax.add_patch(plt.Rectangle((mx0,my0),mx1-mx0,my1-my0,fill=False,color='k',lw=pt(.3)))
 ax.add_patch(plt.Rectangle((3,3),W-6,W-6,fill=False,color='k',lw=pt(.5)))
@@ -100,7 +104,7 @@ esp(W/2,155.8,'Coyuca de Benítez · Guerrero',cg(10.5,'CGI-500.ttf'))
 mono=FP(fname=F+'IBMPlexMono-Medium.ttf',size=6.6)
 esp(W/2,161.4,'16°59′ N   100°07′ O',mono)
 esp(10,161.4,'EZER',mono,0,'left');esp(W-10,161.4,'PARA ELEAZAR',mono,0,'right')
-n='GARA_tapa_Ezer_Cahuatitan_170x170mm'
+n='GARA_tapa_Ezer_Cahuatitan_FLOR_170x170mm'
 for a_ in ax.get_children(): a_.set_clip_on(False)
 fig.savefig(n+'.svg',transparent=True)
 import re
