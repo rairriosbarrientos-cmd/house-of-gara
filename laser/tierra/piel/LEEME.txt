@@ -1,0 +1,3 @@
+Placas de Beatriz y Eleazar para gamuza (220 x 180 mm): trazo único, letras Hershey de una línea, separación mínima de 2 mm entre líneas.
+Antes de grabar en vector: $32=1 en GRBL (modo láser), Laser ON = M4, y enfocar. PRUEBA_brincos: no debe salir línea entre las figuras.
+piel.py se corre en la carpeta de trabajo (usa G.npy, C.npy, M.npy y tapa220.py de ../ezer y ../viatrix). Requiere Hershey-Fonts.
