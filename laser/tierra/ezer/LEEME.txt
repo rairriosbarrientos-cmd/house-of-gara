@@ -12,3 +12,4 @@ Regenerar: M.npy (base.py) y luego lujo_tapas.py. lujo/flor.json = flor oficial 
 Alternativa rectangular: GARA_placa_MDF_Ezer_210x150mm (placa_mdf.py), MDF natural 3 mm, rectangular, para pegar dentro de la tapa de la caja negra.
 
 LA ELEGIDA POR EL DUEÑO: GARA_tapa_Ezer_Cahuatitan_FLOR_170x170mm (tapa.py), MDF natural, con la flor GARA en el pueblo.
+Versión final pedida por el dueño: ELEAZAR_Ezer_220x180mm (tapa220.py).
