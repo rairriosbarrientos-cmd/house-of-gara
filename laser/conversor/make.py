@@ -1,6 +1,6 @@
 import json
 S='../'
-D={k:open(S+p).read() for k,p in {'Prueba chica (5 x 2 cm)':'svg/PRUEBA_brincos_50x20mm.svg','Beatriz (22 x 18 cm)':'piel/BEATRIZ_piel_220x180mm.svg','Eleazar (22 x 18 cm)':'piel/ELEAZAR_piel_220x180mm.svg'}.items()}
+D={k:open(S+p).read() for k,p in {'Prueba chica (5 x 2 cm)':'svg/PRUEBA_brincos_50x20mm.svg','Eleazar sencillo (26 x 18 cm)':'piel/ELEAZAR_sencillo_260x180mm.svg','Eleazar detallado (26 x 18 cm)':'piel/ELEAZAR_detallado_260x180mm.svg','Beatriz sencillo (22 x 18 cm)':'piel/BEATRIZ_piel_220x180mm.svg','Beatriz detallado (22 x 18 cm)':'topo-viatrix/BEATRIZ_Viatrix_220x180mm.svg'}.items()}
 h='''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GARA · archivos para láser</title>
 <style>:root{color-scheme:light}body{margin:0;background:#f4efe6;color:#2b1a11;font:17px/1.5 Georgia,serif}main{max-width:720px;margin:0 auto;padding:28px 16px 60px}h1{font-size:30px;margin:0 0 4px;font-weight:500}p{margin:6px 0 14px}label{display:block;font-weight:700;margin-top:16px}small{color:#6a5644;display:block;font-size:14px}
 input[type=number],select,input[type=file]{font:18px system-ui;width:100%;box-sizing:border-box;padding:11px;border:1px solid #b9a688;border-radius:8px;background:#fff;color:#2b1a11}button{font:700 18px system-ui;background:#2b1a11;color:#f4efe6;border:0;border-radius:8px;padding:14px 20px;margin-top:20px;width:100%;cursor:pointer}

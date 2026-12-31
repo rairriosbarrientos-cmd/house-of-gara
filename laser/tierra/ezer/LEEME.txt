@@ -13,3 +13,4 @@ Alternativa rectangular: GARA_placa_MDF_Ezer_210x150mm (placa_mdf.py), MDF natur
 
 LA ELEGIDA POR EL DUEÑO: GARA_tapa_Ezer_Cahuatitan_FLOR_170x170mm (tapa.py), MDF natural, con la flor GARA en el pueblo.
 Versión final pedida por el dueño: ELEAZAR_Ezer_220x180mm (tapa220.py).
+Medida vigente de Eleazar: 260 x 180 mm (tapa260.py detallada, ../piel/piel260.py sencilla).
