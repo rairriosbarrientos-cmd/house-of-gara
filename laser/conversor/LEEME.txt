@@ -1,3 +1,4 @@
 Convierte SVG a G-code (.nc) para LaserGRBL. En cada brinco manda M5 S0 y luego G0 con S0, porque la ACMER del taller no apagaba
 el láser con el "S0" suelto que genera LaserGRBL al importar un SVG. Potencia y velocidad las pone el dueño (las mismas de LaserGRBL).
 t.cjs revisa que ningún G0 salga con el láser prendido. Falta confirmar en la máquina.
+matriz.py: prueba de potencia (10-80 %) y velocidad (1000-3000 mm/min), supone S máximo 1000 ($30=1000).
